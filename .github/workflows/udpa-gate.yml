@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Run UDPA Composite Gate
         uses: jilimb0/udpa-engine@v1
@@ -38,7 +38,7 @@ jobs:
 
       - name: Archive Zero-Knowledge Passport
         if: hashFiles('udpa-zk-passport.json') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: udpa-zk-passport
           path: udpa-zk-passport.json

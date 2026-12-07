@@ -61,7 +61,7 @@ importers:
         version: 0.10.1
       ioredis:
         specifier: ^6.0.0
-        version: 6.1.0
+        version: 6.1.1
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -111,7 +111,7 @@ importers:
         version: 0.10.1
       ioredis:
         specifier: ^6.0.0
-        version: 6.1.0
+        version: 6.1.1
       telegraf:
         specifier: ^4.16.3
         version: 4.16.3
@@ -139,7 +139,7 @@ importers:
         version: 0.10.1
       ioredis:
         specifier: ^6.0.0
-        version: 6.1.0
+        version: 6.1.1
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -161,7 +161,7 @@ importers:
         version: 0.10.1
       ioredis:
         specifier: ^6.0.0
-        version: 6.1.0
+        version: 6.1.1
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -219,7 +219,7 @@ importers:
         version: 0.10.1
       ioredis:
         specifier: ^6.0.0
-        version: 6.1.0
+        version: 6.1.1
     devDependencies:
       '@types/node':
         specifier: ^26.0.0
@@ -244,7 +244,7 @@ importers:
         version: 0.10.1
       ioredis:
         specifier: ^6.0.0
-        version: 6.1.0
+        version: 6.1.1
     devDependencies:
       '@types/node':
         specifier: ^26.0.0
@@ -286,10 +286,10 @@ importers:
     dependencies:
       '@aws-sdk/client-dynamodb':
         specifier: ^3.800.0
-        version: 3.1178.0
+        version: 3.1184.0
       '@aws-sdk/util-dynamodb':
         specifier: ^3.996.5
-        version: 3.996.9(@aws-sdk/client-dynamodb@3.1178.0)
+        version: 3.996.9(@aws-sdk/client-dynamodb@3.1184.0)
     devDependencies:
       typescript:
         specifier: 7.0.2
@@ -302,7 +302,7 @@ importers:
     dependencies:
       mongodb:
         specifier: ^7.5.0
-        version: 7.9.1
+        version: 7.10.0
     devDependencies:
       typescript:
         specifier: 7.0.2
@@ -315,7 +315,7 @@ importers:
     dependencies:
       ioredis:
         specifier: ^6.0.0
-        version: 6.1.0
+        version: 6.1.1
     devDependencies:
       typescript:
         specifier: 7.0.2
@@ -341,8 +341,8 @@ importers:
 
 packages:
 
-  '@aws-sdk/client-dynamodb@3.1178.0':
-    resolution: {integrity: sha512-KlFTh6re8fSdsVIUqN/nt4b70zqmzQtKIaTkWrf0CEqQLNw3VL98mAl8q8qB8popE6gGUmU5RUIeWYBZj3RCkQ==}
+  '@aws-sdk/client-dynamodb@3.1184.0':
+    resolution: {integrity: sha512-Yc/gc250dmkEVrAzlNrt7TBuL7zPG99KWUBMs1ynq4F8OMI2dlSsuDA5gFL+M4WcYCr+mcVana5H16Li0uFbZQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/core@3.981.2':
@@ -353,20 +353,20 @@ packages:
     resolution: {integrity: sha512-ZFIkIzLAiOLOakfrzUuOz938+AF+q4nc/MYINYwFlgBbl8CsI8ofJ8Ueh0/Pp7hXMJfpq10eJdnQ7aaE6kfikQ==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-http@3.972.88':
-    resolution: {integrity: sha512-92dpM3lwCyDjcDI3R+olUI2IG8R+qfUdnMQgxWZB4XM37P+N+oBaRd5xGc7uOH7FqMQY03XsrVKQeuWbPfIrKg==}
+  '@aws-sdk/credential-provider-http@3.972.89':
+    resolution: {integrity: sha512-vxYNKrLdpHz7PF6grBBAC9QIC5bK7sP7/SFdx0PewJwbQbjpjiR/JuNDzXQQr+ix9Pb5ABRm6HcO68Vu401JuQ==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-ini@3.973.32':
-    resolution: {integrity: sha512-MdIAf70d701Hj04Yo7AKqI1RfjTW5dFf+tEvUirYFMbs3NRHWiwqQj/C9wGFptZtmX+z/c57H3gQfzTt5Bsn8A==}
+  '@aws-sdk/credential-provider-ini@3.973.33':
+    resolution: {integrity: sha512-5h3d9kIhkUBWgzOMcmDSpnPxOKVWivwrdJe2K4E7D7n5sSJsYuBFkK6D5m2/KBnPpfcqYc/HIYfeRpQDFGVnOg==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/credential-provider-login@3.972.94':
     resolution: {integrity: sha512-sSq1PxdXT1kqR11/dRvE5AC2dEWMbYJCXzRU03Ulu4stu6vv08zju8uUNhVdqiIX+OrMIcEHHT1maLrUZDBGDA==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-provider-node@3.972.99':
-    resolution: {integrity: sha512-AgS2qV8P9XmT4M44LfGcFtKbbt/yLgBydETKxPvqN9y7gMnKYv8GY+QfH7JsNvu6eQgDl600uAjvzC6K7ilkJQ==}
+  '@aws-sdk/credential-provider-node@3.972.100':
+    resolution: {integrity: sha512-7VCE4tJSre4xuC1M77AleZv0MPwQh/KfvozgYEbfqKAbfMhUYATRv011NZgqVn4Mf+4NeVZJ0NC3Ci8OagwHrg==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/credential-provider-process@3.972.86':
@@ -381,8 +381,8 @@ packages:
     resolution: {integrity: sha512-AKaUwpy1wPN3B/byFWuvL6v+Qk8Gm840InZJw/bA1A+ciCL3zkzBUyEgxdeghJPEe79VKLs6BvbME74MQa3YKg==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/dynamodb-codec@3.973.60':
-    resolution: {integrity: sha512-Ic9CaaSNJVp208gt1hdBo7xUi3ptZbC64HyD+9hwocH2YB5ADlTf/Hq2CTFdsvEjDHf7OTi7tTVATCpSpS8hOQ==}
+  '@aws-sdk/dynamodb-codec@3.973.61':
+    resolution: {integrity: sha512-bowlDkNlKOpeZYezdToR7S+dO7At5iQtTXTJ7ddzj85sHEckuHnV0C35EtvgoTxbdM/6S6iFwaMPCmY1AU81PA==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/endpoint-cache@3.972.11':
@@ -1602,8 +1602,8 @@ packages:
   import-meta-resolve@4.2.0:
     resolution: {integrity: sha512-Iqv2fzaTQN28s/FwZAoFq0ZSs/7hMAHJVX+w8PZl3cY19Pxk6jFFalxQoIfW2826i/fDLXv8IiEZRIT0lDuWcg==}
 
-  ioredis@6.1.0:
-    resolution: {integrity: sha512-0ooWUoxEiWEcCA0FFBsmCnYHnjiFgWPQwA144NxpQzLIVkW20JUjAoKtMg+7spFn+6OAI68XwpcLcGKW5xe4UA==}
+  ioredis@6.1.1:
+    resolution: {integrity: sha512-aLLXoW/hhTysX3B2DFhVRZSaJ2J58xWDh7Z96Eyvph8sYQI7TBTzQ2emR7dqdHO+2+JpfVJut5zaXHYFJQRhVQ==}
     engines: {node: '>=20.0.0'}
 
   jju@1.4.0:
@@ -1750,8 +1750,8 @@ packages:
     resolution: {integrity: sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==}
     engines: {node: '>=20.19.0'}
 
-  mongodb@7.9.1:
-    resolution: {integrity: sha512-OWtk/bcf8tx4Qe6lB8OsMksOwGGhC2FH+zl5UNwE+L7uz2VQDhCcnJThAvInEaBrEDaSsUWlMRbuFR4/TjF44w==}
+  mongodb@7.10.0:
+    resolution: {integrity: sha512-BQuCo2KC+3iqWKYDJNMX3m/v5brHryW8HFzNLhZ0JVhfAxmAYd9n7bnFrbUj01vhQB6jc3EibillgxioT9ruxw==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
       '@aws-sdk/credential-providers': ^3.806.0
@@ -2127,11 +2127,11 @@ packages:
 
 snapshots:
 
-  '@aws-sdk/client-dynamodb@3.1178.0':
+  '@aws-sdk/client-dynamodb@3.1184.0':
     dependencies:
       '@aws-sdk/core': 3.981.2
-      '@aws-sdk/credential-provider-node': 3.972.99
-      '@aws-sdk/dynamodb-codec': 3.973.60
+      '@aws-sdk/credential-provider-node': 3.972.100
+      '@aws-sdk/dynamodb-codec': 3.973.61
       '@aws-sdk/middleware-endpoint-discovery': 3.972.40
       '@aws-sdk/types': 3.975.1
       '@smithy/core': 3.41.1
@@ -2159,7 +2159,7 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.9.1
 
-  '@aws-sdk/credential-provider-http@3.972.88':
+  '@aws-sdk/credential-provider-http@3.972.89':
     dependencies:
       '@aws-sdk/core': 3.981.2
       '@aws-sdk/types': 3.975.1
@@ -2169,11 +2169,11 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.9.1
 
-  '@aws-sdk/credential-provider-ini@3.973.32':
+  '@aws-sdk/credential-provider-ini@3.973.33':
     dependencies:
       '@aws-sdk/core': 3.981.2
       '@aws-sdk/credential-provider-env': 3.972.86
-      '@aws-sdk/credential-provider-http': 3.972.88
+      '@aws-sdk/credential-provider-http': 3.972.89
       '@aws-sdk/credential-provider-login': 3.972.94
       '@aws-sdk/credential-provider-process': 3.972.86
       '@aws-sdk/credential-provider-sso': 3.973.30
@@ -2194,11 +2194,11 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.9.1
 
-  '@aws-sdk/credential-provider-node@3.972.99':
+  '@aws-sdk/credential-provider-node@3.972.100':
     dependencies:
       '@aws-sdk/credential-provider-env': 3.972.86
-      '@aws-sdk/credential-provider-http': 3.972.88
-      '@aws-sdk/credential-provider-ini': 3.973.32
+      '@aws-sdk/credential-provider-http': 3.972.89
+      '@aws-sdk/credential-provider-ini': 3.973.33
       '@aws-sdk/credential-provider-process': 3.972.86
       '@aws-sdk/credential-provider-sso': 3.973.30
       '@aws-sdk/credential-provider-web-identity': 3.972.92
@@ -2235,7 +2235,7 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.9.1
 
-  '@aws-sdk/dynamodb-codec@3.973.60':
+  '@aws-sdk/dynamodb-codec@3.973.61':
     dependencies:
       '@aws-sdk/core': 3.981.2
       '@smithy/core': 3.41.1
@@ -2287,9 +2287,9 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.9.1
 
-  '@aws-sdk/util-dynamodb@3.996.9(@aws-sdk/client-dynamodb@3.1178.0)':
+  '@aws-sdk/util-dynamodb@3.996.9(@aws-sdk/client-dynamodb@3.1184.0)':
     dependencies:
-      '@aws-sdk/client-dynamodb': 3.1178.0
+      '@aws-sdk/client-dynamodb': 3.1184.0
       tslib: 2.8.1
 
   '@aws-sdk/xml-builder@3.972.43':
@@ -2878,7 +2878,7 @@ snapshots:
 
   '@tgwrapper/adapter-redis@0.9.1':
     dependencies:
-      ioredis: 6.1.0
+      ioredis: 6.1.1
     transitivePeerDependencies:
       - supports-color
 
@@ -2891,7 +2891,7 @@ snapshots:
       '@tgwrapper/adapter-redis': 0.9.1
       '@tgwrapper/core': 0.21.1
       '@tgwrapper/observability': 0.10.1
-      ioredis: 6.1.0
+      ioredis: 6.1.1
       telegraf: 4.16.3
     transitivePeerDependencies:
       - encoding
@@ -2902,7 +2902,7 @@ snapshots:
       '@tgwrapper/adapter-redis': 0.9.1
       '@tgwrapper/core': 0.21.1
       '@tgwrapper/observability': 0.10.1
-      ioredis: 6.1.0
+      ioredis: 6.1.1
     transitivePeerDependencies:
       - supports-color
 
@@ -2911,7 +2911,7 @@ snapshots:
       '@tgwrapper/adapter-redis': 0.9.1
       '@tgwrapper/core': 0.21.1
       '@tgwrapper/observability': 0.10.1
-      ioredis: 6.1.0
+      ioredis: 6.1.1
     transitivePeerDependencies:
       - supports-color
 
@@ -3264,7 +3264,7 @@ snapshots:
 
   import-meta-resolve@4.2.0: {}
 
-  ioredis@6.1.0:
+  ioredis@6.1.1:
     dependencies:
       '@ioredis/commands': 2.4.0
       debug: 4.4.3
@@ -3400,7 +3400,7 @@ snapshots:
       '@types/whatwg-url': 13.0.0
       whatwg-url: 15.1.0
 
-  mongodb@7.9.1:
+  mongodb@7.10.0:
     dependencies:
       '@mongodb-js/saslprep': 1.6.3
       bson: 7.3.4

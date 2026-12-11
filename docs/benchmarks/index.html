@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TGWrapper Benchmark Trend Dashboard</title>
+<style>
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0d1117; color: #e6edf3; padding: 24px; }
+  .container { max-width: 1120px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  p { color: #8b949e; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 16px; }
+  table { width: 100%; border-collapse: collapse; background: #161b22; border: 1px solid #30363d; border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #21262d; font-size: 13px; }
+  th { color: #8b949e; background: #1c2128; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>TGWrapper Benchmark Trend Dashboard</h1>
+    <p>Automated updates-per-second (UPS) and memory footprint history across runs.</p>
+    <div class="grid">
+      <div class="card"><svg viewBox="0 0 540 160" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="540" height="160" rx="8" fill="#0d1117"/>
+    <polyline fill="none" stroke="#3fb950" stroke-width="2.5" points="20.0,140.0 520.0,20.0"/>
+    <text x="20" y="18" fill="#8b949e" font-size="11">Throughput (UPS) (latest: 993,320 UPS)</text>
+  </svg></div>
+      <div class="card"><svg viewBox="0 0 540 160" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="540" height="160" rx="8" fill="#0d1117"/>
+    <polyline fill="none" stroke="#58a6ff" stroke-width="2.5" points="270.0,140.0"/>
+    <text x="20" y="18" fill="#8b949e" font-size="11">Heap Used (MB) (latest: 6.35 MB)</text>
+  </svg></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Updates</th>
+          <th>Elapsed</th>
+          <th>UPS</th>
+          <th>Heap Used</th>
+          <th>RSS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+        <td>2026-12-11T12:31:25.857Z</td>
+        <td>20,000</td>
+        <td>20 ms</td>
+        <td><strong>993,320</strong></td>
+        <td>6.35 MB</td>
+        <td>61.67 MB</td>
+      </tr>
+<tr>
+        <td>2026-02-13T11:17:54.317Z</td>
+        <td>20,000</td>
+        <td>30 ms</td>
+        <td><strong>673,630</strong></td>
+        <td>—</td>
+        <td>—</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

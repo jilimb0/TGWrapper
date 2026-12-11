@@ -22,6 +22,18 @@ const budgets = [
     name: '@tgwrapper/observability',
     maxPackageSizeBytes: 35_000,
     maxUnpackedSizeBytes: 160_000
+  },
+  {
+    dir: 'packages/adapter-dynamodb',
+    name: '@tgwrapper/adapter-dynamodb',
+    maxPackageSizeBytes: 20_000,
+    maxUnpackedSizeBytes: 85_000
+  },
+  {
+    dir: 'packages/adapter-mongodb',
+    name: '@tgwrapper/adapter-mongodb',
+    maxPackageSizeBytes: 20_000,
+    maxUnpackedSizeBytes: 85_000
   }
 ];
 
@@ -29,7 +41,7 @@ let failed = false;
 
 for (const budget of budgets) {
   const cwd = resolve(repoRoot, budget.dir);
-  const pack = spawnSync('npm', ['pack', '--dry-run', '--json'], {
+  const pack = spawnSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
     cwd,
     encoding: 'utf8',
     env: {

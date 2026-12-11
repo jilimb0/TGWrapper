@@ -1,9 +1,24 @@
-import { copyFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { copyFileSync, mkdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 
 const repoRoot = resolve(process.cwd());
-const currentPath = resolve(repoRoot, 'dist/index.d.ts');
-const snapshotPath = resolve(repoRoot, 'docs/api-snapshots/tgwrapper-index.d.ts');
+const targets = [
+  {
+    currentPath: resolve(repoRoot, 'dist/index.d.ts'),
+    snapshotPath: resolve(repoRoot, 'docs/api-snapshots/tgwrapper-index.d.ts'),
+  },
+  {
+    currentPath: resolve(repoRoot, 'dist/tma/index.d.ts'),
+    snapshotPath: resolve(repoRoot, 'docs/api-snapshots/tgwrapper-tma.d.ts'),
+  },
+  {
+    currentPath: resolve(repoRoot, 'dist/payments/index.d.ts'),
+    snapshotPath: resolve(repoRoot, 'docs/api-snapshots/tgwrapper-payments.d.ts'),
+  },
+];
 
-copyFileSync(currentPath, snapshotPath);
-console.log(`Updated API snapshot: ${snapshotPath}`);
+for (const target of targets) {
+  mkdirSync(dirname(target.snapshotPath), { recursive: true });
+  copyFileSync(target.currentPath, target.snapshotPath);
+  console.log(`Updated API snapshot: ${target.snapshotPath}`);
+}

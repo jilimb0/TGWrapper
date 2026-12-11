@@ -32,3 +32,32 @@ Monitor these resource metrics to identify performance degradation:
 - **Update Duration Spikes:** Average duration values rising above 1000ms typically signal database locking issues or synchronous event loop blocks.
 - **Redis Connection Failovers:** Rising reconnect numbers indicate resource exhaustion on Redis nodes.
 - **CPU Spikes (>80%):** Indicates high rates of Redis Lua script execution (ZSET limit cleanup or CAS operations). Consider scale-out adjustments or shard partitions.
+
+---
+
+## 🔬 4. Profiling & Local Simulation Tooling
+
+### Memory Profiling & Leak Detection (`@tgwrapper/observability`)
+Use `createMemoryProfiler` or `createMemoryProfilingHooks` to sample RSS/heap usage and detect sustained monotonic heap growth under webhook loads:
+
+```ts
+import { createMemoryProfilingHooks } from '@tgwrapper/observability';
+
+const memHooks = createMemoryProfilingHooks({
+  sampleEveryUpdates: 500,
+  consecutiveGrowthSamples: 5,
+  leakThresholdBytes: 16 * 1024 * 1024,
+  heapSnapshotDir: '.artifacts/profiles',
+});
+```
+
+### CPU Flamegraph Capture
+Generate `.cpuprofile`, `.folded`, and self-contained HTML/SVG flamegraph reports via Node's built-in `node:inspector` profiler:
+
+```bash
+pnpm build && pnpm profile:flamegraph --updates=50000
+```
+
+### Benchmark Trend Dashboard & Local Webhook Simulator
+- Run `pnpm benchmark && pnpm benchmark:dashboard` to record UPS and memory footprints into `docs/benchmarks/index.html`.
+- Run `pnpm sim:webhook --mode=fuzz --url=http://127.0.0.1:3000/webhook --count=100` to replay fixtures or fuzz local webhook handlers without tunneling services.

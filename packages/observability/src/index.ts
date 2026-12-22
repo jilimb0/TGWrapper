@@ -81,3 +81,17 @@ export {
 
 // otel
 export { OtelReadableSpan, toOtelReadableSpan } from './otel.js';
+
+// memory-profiler
+export type {
+  MemorySample,
+  MemoryLeakReport,
+  MemoryProfilerOptions,
+  MemoryProfiler,
+  MemoryProfilingHooks,
+} from './memory-profiler.js';
+export {
+  captureHeapSnapshot,
+  createMemoryProfiler,
+  createMemoryProfilingHooks,
+} from './memory-profiler.js';

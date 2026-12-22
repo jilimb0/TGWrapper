@@ -1,6 +1,13 @@
 {
-  "timestamp": "2026-11-09T17:35:12.724Z",
+  "timestamp": "2026-12-11T12:31:25.857Z",
   "updates": 20000,
-  "elapsed_ms": 31,
-  "updates_per_sec": 639993
+  "elapsed_ms": 20,
+  "updates_per_sec": 993320,
+  "memory": {
+    "rss_bytes": 64667648,
+    "heap_used_bytes": 6653680,
+    "heap_total_bytes": 11386880,
+    "external_bytes": 2074698,
+    "heap_delta_bytes": 392216
+  }
 }

@@ -1,0 +1,29 @@
+{
+  "name": "@tgwrapper/adapter-sqlite",
+  "version": "0.1.0",
+  "description": "Zero-dependency SQLite storage adapter for TGWrapper sessions using Node's built-in node:sqlite",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root . src/sqlite-session-adapter.test.ts"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "README.md"
+  ]
+}

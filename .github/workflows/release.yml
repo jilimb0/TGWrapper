@@ -56,6 +56,7 @@ jobs:
         env:
           BENCHMARK_MIN_RATIO: "0.55"
           BENCHMARK_MIN_UPS: "180000"
+      - run: pnpm benchmark:dashboard
 
       - name: Release status (informational)
         continue-on-error: true

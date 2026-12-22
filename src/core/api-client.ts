@@ -153,11 +153,13 @@ export class ApiClient {
         };
       }
       response = await this.fetchImpl(`${this.baseUrl}/bot${this.token}/${method}`, {
+        signal: AbortSignal.timeout(10_000),
         ...requestInit,
       });
     } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : 'Unknown network error';
-      throw new CoreError('NETWORK_ERROR', message, true);
+      const rawMessage = error instanceof Error ? error.message : 'Unknown network error';
+      const safeMessage = this.token ? rawMessage.replaceAll(this.token, '[REDACTED]') : rawMessage;
+      throw new CoreError('NETWORK_ERROR', safeMessage, true);
     }
 
     const body = (await response.json()) as {

@@ -40,19 +40,28 @@ const update = {
   }
 };
 
+const startMem = process.memoryUsage();
 const started = performance.now();
 for (let index = 0; index < updates; index += 1) {
   update.update_id = index;
   await kernel.handleUpdate(update);
 }
 const elapsedMs = performance.now() - started;
+const endMem = process.memoryUsage();
 const perSecond = Math.round((updates / elapsedMs) * 1000);
 
 const report = {
   timestamp: new Date().toISOString(),
   updates,
   elapsed_ms: Math.round(elapsedMs),
-  updates_per_sec: perSecond
+  updates_per_sec: perSecond,
+  memory: {
+    rss_bytes: endMem.rss,
+    heap_used_bytes: endMem.heapUsed,
+    heap_total_bytes: endMem.heapTotal,
+    external_bytes: endMem.external,
+    heap_delta_bytes: Math.max(0, endMem.heapUsed - startMem.heapUsed),
+  },
 };
 
 mkdirSync('benchmark/reports', { recursive: true });

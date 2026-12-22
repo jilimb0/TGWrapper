@@ -33,14 +33,23 @@ The following exports from `@tgwrapper/core` are considered **stable** and will 
 - `WebhookSource` — Webhook update source
 - `MockApiClient`, `MockBotClient` — Testkit mocks
 - `AwsLambdaHandler`, `CloudflareWorkerHandler`, `NodeHttpHandler`, `WebhookHandler` — Runtime adapters
+- `WebhookDebugger` — Opt-in local webhook ring-buffer inspector
+- `FailsafeSessionStorage` — Automatic in-memory fallback wrapper for session storage
+- `ApprovalGateBotBridge` — CAS-backed approval gate bridge (`ADR-0005`)
+- `ActiveDraftRegistry`, `DraftStreamSession`, `RichMessageBuilder` — Bot API 10.x streaming drafts & rich text builder
 
 ### Functions
 
 - `createBotClient` — High-level bot client factory
 - `isFreshUpdate`, `isValidTelegramUpdate` — Update validation
-- `createCallbackUpdate`, `createMessageUpdate` — Test update factories
+- `createCallbackUpdate`, `createMessageUpdate`, `createGuestMessageUpdate`, `createStoppedDraftUpdate`, `createSubscriptionUpdate`, `createManagedBotUpdate`, `createWidgetQueryUpdate`, `createSharedWidgetQueryUpdate`, `createTonTransferUpdate` — Test update factories
 - `createSessionKey`, `createSessionNamespace` — Tenant key helpers
 - `createRuntimeHooks`, `createApiHooks` — Observability hooks
+
+### Sub-path Exports
+
+- `@tgwrapper/core/tma` — Telegram Mini Apps `initData` HMAC-SHA256 verification & HTMLBubbles runtime
+- `@tgwrapper/core/payments` — Telegram Stars, gifts, pre-checkout verification, and TON wallet helpers
 
 ### Error Classes
 
@@ -52,7 +61,9 @@ The following exports from `@tgwrapper/core` are considered **stable** and will 
 |---------|--------|-------|
 | `@tgwrapper/core` | Stable (v0.18+) | Public API defined above |
 | `@tgwrapper/adapter-redis` | Stable (v0.9+) | Redis storage, rate limiting, caching |
-| `@tgwrapper/observability` | Stable (v0.10+) | Tracing, metrics, structured logging |
+| `@tgwrapper/adapter-dynamodb` | Stable (v0.2+) | DynamoDB conditional CAS session storage |
+| `@tgwrapper/adapter-mongodb` | Stable (v0.2+) | MongoDB versioned `findOneAndUpdate` session storage |
+| `@tgwrapper/observability` | Stable (v0.10+) | Tracing, metrics, structured logging, memory profiler |
 
 ## Beta / Internal Exports
 

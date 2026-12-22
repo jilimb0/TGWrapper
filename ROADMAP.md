@@ -39,11 +39,11 @@ Current Version: **v0.21.1** · Node.js: **>=24.0** · Status: **Production Read
 
 ## 🎯 Active Milestone: v0.22.x / v1.0 — Performance Profiling & Launch Readiness (Current Focus)
 
-- [ ] **Memory Profiling Hooks:** Standardized hooks for capturing heap snapshots and detecting memory leaks under sustained webhook loads.
-- [ ] **Flamegraph Profiling Tooling:** Scripts and recipes to record CPU profiles and generate interactive flamegraphs during load tests.
-- [ ] **Benchmark Trend Dashboard:** Automated tracking of updates-per-second (UPS) and memory footprints published to GitHub Pages on release.
-- [ ] **Local Webhook Simulator:** CLI simulator to replay and fuzz webhook events locally without tunneling services (ngrok/localtunnel).
-- [ ] **v1.0.0 Release Verification:** Formal API snapshot freeze, stability audit, and final package budget validation.
+- [x] **Memory Profiling Hooks:** Standardized hooks (`createMemoryProfiler`, `createMemoryProfilingHooks`, `captureHeapSnapshot` in `@tgwrapper/observability`) for capturing heap snapshots and detecting memory leaks under sustained webhook loads.
+- [x] **Flamegraph Profiling Tooling:** Scripts and recipes (`scripts/profile-cpu.mjs`, `pnpm profile:flamegraph`, `docs/PERFORMANCE_BEHAVIOR.md`) to record CPU profiles and generate interactive flamegraphs during load tests.
+- [x] **Benchmark Trend Dashboard:** Automated tracking of updates-per-second (UPS) and memory footprints (`scripts/update-benchmark-dashboard.mjs`, `docs/benchmarks/index.html`) published to GitHub Pages on release.
+- [x] **Local Webhook Simulator:** CLI simulator (`scripts/webhook-simulator.mjs`, `pnpm sim:webhook`) to replay and fuzz webhook events locally without tunneling services (ngrok/localtunnel).
+- [x] **v1.0.0 Release Verification:** Formal API snapshot coverage (`.`, `./tma`, `./payments`), stability audit (`docs/API_STABILITY.md`), and package budget validation across all adapters (version bump deferred).
 
 ---
 

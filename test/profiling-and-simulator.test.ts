@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { WebhookDebugger, WebhookHandler } from '../src/index.js';
 import { cpuProfileToFolded, renderFlamegraphHtml } from '../scripts/profile-cpu.mjs';
 import {
   renderBenchmarkDashboardHtml,
   updateBenchmarkHistory,
 } from '../scripts/update-benchmark-dashboard.mjs';
 import { buildSyntheticUpdate, runFuzz, runReplay } from '../scripts/webhook-simulator.mjs';
+import { WebhookDebugger, WebhookHandler } from '../src/index.js';
+
+const externalResourceUrlPattern =
+  /(?:\bsrc\s*=\s*["']?\s*|<link\b(?=[^>]*\brel=["'](?:stylesheet|preload|modulepreload|preconnect|dns-prefetch)["'])(?=[^>]*\bhref=["']?\s*)[^>]*?\bhref\s*=\s*["']?\s*|\burl\(\s*["']?\s*|@import\s+(?:url\(\s*)?["']?\s*)(?:[a-z][a-z\d+.-]*:)?\/\//i;
 
 describe('flamegraph profiling tooling', () => {
   it('converts a V8 .cpuprofile into folded stacks and self-contained HTML', () => {
@@ -34,7 +37,7 @@ describe('flamegraph profiling tooling', () => {
     expect(html).toContain('<!DOCTYPE html>');
     expect(html).toContain('<svg');
     expect(html).toContain('matchRoute');
-    expect(html).not.toContain('https://fonts.googleapis.com');
+    expect(html).not.toMatch(externalResourceUrlPattern);
   });
 });
 
@@ -72,7 +75,38 @@ describe('benchmark trend dashboard', () => {
     expect(html).toContain('<!DOCTYPE html>');
     expect(html).toContain('<svg');
     expect(html).toContain('625,000');
-    expect(html).not.toContain('https://fonts.googleapis.com');
+    expect(html).not.toMatch(externalResourceUrlPattern);
+
+    const structuredData = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!structuredData) {
+      throw new Error('Expected JSON-LD structured data in the benchmark dashboard');
+    }
+
+    expect(JSON.parse(structuredData[1])).toMatchObject({
+      '@context': 'https://schema.org',
+      '@graph': expect.arrayContaining([
+        expect.objectContaining({
+          '@type': 'Organization',
+          '@id': 'https://jilimb0.github.io/TGWrapper/#organization',
+        }),
+        expect.objectContaining({
+          '@type': 'WebSite',
+          '@id': 'https://jilimb0.github.io/TGWrapper/#website',
+          publisher: { '@id': 'https://jilimb0.github.io/TGWrapper/#organization' },
+        }),
+        expect.objectContaining({
+          '@type': 'SoftwareApplication',
+          '@id': 'https://jilimb0.github.io/TGWrapper/#application',
+          author: { '@id': 'https://jilimb0.github.io/TGWrapper/#organization' },
+        }),
+        expect.objectContaining({
+          '@type': 'WebPage',
+          '@id': 'https://jilimb0.github.io/TGWrapper/benchmarks/#webpage',
+          isPartOf: { '@id': 'https://jilimb0.github.io/TGWrapper/#website' },
+          about: { '@id': 'https://jilimb0.github.io/TGWrapper/#application' },
+        }),
+      ]),
+    });
   });
 });
 

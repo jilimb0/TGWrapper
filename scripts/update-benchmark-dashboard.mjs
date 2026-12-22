@@ -2,6 +2,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const siteUrl = 'https://jilimb0.github.io/TGWrapper';
+const docsUrl = `${siteUrl}/`;
+const benchmarksUrl = `${docsUrl}benchmarks/`;
+
 /**
  * Append a benchmark report entry to history, deduplicating by timestamp.
  */
@@ -97,6 +101,66 @@ export function renderBenchmarkDashboardHtml(history) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TGWrapper Benchmark Trend Dashboard</title>
+<meta name="description" content="TGWrapper benchmark trend dashboard for updates-per-second and memory footprint across runs.">
+<link rel="canonical" href="${benchmarksUrl}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "${docsUrl}#organization",
+      "name": "TGWrapper",
+      "url": "${docsUrl}",
+      "sameAs": [
+        "https://github.com/jilimb0/TGWrapper",
+        "https://www.npmjs.com/package/@tgwrapper/core"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "${docsUrl}#website",
+      "name": "TGWrapper Docs",
+      "url": "${docsUrl}",
+      "publisher": {
+        "@id": "${docsUrl}#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "${docsUrl}#application",
+      "name": "TGWrapper",
+      "url": "${docsUrl}",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Telegram Bot Framework & SDK",
+      "operatingSystem": "Node.js, AWS Lambda, Cloudflare Workers",
+      "sameAs": [
+        "https://github.com/jilimb0/TGWrapper",
+        "https://www.npmjs.com/package/@tgwrapper/core"
+      ],
+      "author": {
+        "@id": "${docsUrl}#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "${benchmarksUrl}#webpage",
+      "name": "TGWrapper Benchmark Trend Dashboard",
+      "url": "${benchmarksUrl}",
+      "description": "Benchmark history for TGWrapper updates-per-second and memory footprint.",
+      "isPartOf": {
+        "@id": "${docsUrl}#website"
+      },
+      "about": {
+        "@id": "${docsUrl}#application"
+      },
+      "publisher": {
+        "@id": "${docsUrl}#organization"
+      }
+    }
+  ]
+}
+</script>
 <style>
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0d1117; color: #e6edf3; padding: 24px; }
   .container { max-width: 1120px; margin: 0 auto; }

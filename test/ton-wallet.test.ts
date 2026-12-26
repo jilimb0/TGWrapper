@@ -4,7 +4,6 @@ import {
   isTonWalletTransferMessage,
   isValidTonAddress,
   parseTonToNanotons,
-  verifyTonWalletSignData,
 } from '../src/payments/ton.js';
 import type { Message } from '../src/types/telegram.js';
 
@@ -57,34 +56,6 @@ describe('TON Wallet Integration (Bot API 10.4)', () => {
       expect(isValidTonAddress(friendly2)).toBe(true);
       expect(isValidTonAddress('short_address')).toBe(false);
       expect(isValidTonAddress(123 as unknown as string)).toBe(false);
-    });
-  });
-
-  describe('verifyTonWalletSignData', () => {
-    it('verifies signed data matching the bot domain', () => {
-      const signData = JSON.stringify({
-        domain: 'bot12345',
-        payload: { action: 'auth', timestamp: 1700000000 },
-      });
-
-      const res = verifyTonWalletSignData(signData, 12345);
-      expect(res.verified).toBe(true);
-      expect(res.domain).toBe('bot12345');
-      expect((res.payload as Record<string, unknown>).action).toBe('auth');
-    });
-
-    it('rejects signed data for a different domain', () => {
-      const signData = JSON.stringify({
-        domain: 'bot99999',
-        payload: { action: 'auth' },
-      });
-
-      const res = verifyTonWalletSignData(signData, 12345);
-      expect(res.verified).toBe(false);
-    });
-
-    it('handles malformed JSON gracefully', () => {
-      expect(verifyTonWalletSignData('invalid-json', 12345).verified).toBe(false);
     });
   });
 

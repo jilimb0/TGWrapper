@@ -127,7 +127,34 @@ const detach = attachBotObservability(bot, {
 // later: detach();
 ```
 
-## 7) Release quality gates
+## 7) Verify a TON wallet signature
+
+A `sign_data` widget query carries a TON Connect `signData` result. `verifyTonWalletSignData` checks its Ed25519 signature, signer address, domain `bot<bot_id>` and signing time:
+
+```ts
+import { verifyTonWalletSignData } from '@tgwrapper/core/payments';
+
+const result = verifyTonWalletSignData(query.type.sign_data, botId, {
+  address: query.type.wallet.address,
+  publicKey: trustedPublicKey, // hex, resolved by you for this address
+});
+
+if (!result.verified) {
+  logger.warn('TON signature rejected', { reason: result.reason });
+  return;
+}
+// result.payload holds only the signed fields.
+```
+
+It needs `node:crypto`, and it never throws: each failure returns `{ verified: false, reason }`. By default it rejects signatures older than 900 seconds or more than 60 seconds in the future (`maxAgeSeconds`, `maxClockSkewSeconds`).
+
+You must check what the function cannot:
+
+- **The key belongs to the address.** Resolve the key from a `state_init` that hashes to the address and has a known wallet code, or from the on-chain `get_public_key` getter. WalletTg (the wallet in Telegram) can rotate its key, so read it on-chain for each check. `wallet.public_key` from the query is not a proof. See the [TON docs](https://docs.ton.org/applications/ton-connect/how-to/ton-proof#obtain-the-public-key).
+- **The payload is the one you requested, and it is used once.** Put a short-lived single-use challenge in it, bound to `query.from.id`. For `cell` payloads also compare `schema`: only its CRC-32 is signed.
+- **The network.** The signed message does not contain it.
+
+## 8) Release quality gates
 
 ```bash
 pnpm test
@@ -135,7 +162,7 @@ pnpm typecheck:compat
 pnpm verify:release
 ```
 
-## 8) Next reads
+## 9) Next reads
 
 - `docs/MIGRATION_FROM_NODE_TELEGRAM_BOT_API.md`
 - `docs/PRODUCTION_CHECKLIST.md`

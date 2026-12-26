@@ -24,5 +24,13 @@ export {
   isTonWalletTransferMessage,
   isValidTonAddress,
   parseTonToNanotons,
-  verifyTonWalletSignData,
 } from './ton.js';
+
+export type {
+  TonSignDataFailureReason,
+  TonSignDataVerification,
+  TonSignDataWallet,
+  TonSignedPayload,
+  VerifyTonWalletSignDataOptions,
+} from './ton-sign-data.js';
+export { verifyTonWalletSignData } from './ton-sign-data.js';

@@ -8,8 +8,8 @@ const budgets = [
   {
     dir: '.',
     name: '@tgwrapper/core',
-    maxPackageSizeBytes: 85_000,
-    maxUnpackedSizeBytes: 510_000
+    maxPackageSizeBytes: 90_000,
+    maxUnpackedSizeBytes: 540_000
   },
   {
     dir: 'packages/adapter-redis',

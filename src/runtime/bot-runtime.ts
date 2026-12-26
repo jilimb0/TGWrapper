@@ -91,6 +91,7 @@ export class BotRuntime implements RuntimeLifecycle {
           timestamp: new Date().toISOString(),
           data: {
             update_type: updateType,
+            error: error instanceof Error ? error.message : 'unknown',
             message: error instanceof Error ? error.message : 'unknown',
           },
         });
@@ -136,6 +137,7 @@ export class BotRuntime implements RuntimeLifecycle {
         timestamp: new Date().toISOString(),
         data: {
           tenant: tenantKey,
+          error: error instanceof Error ? error.message : 'unknown',
           message: error instanceof Error ? error.message : 'unknown',
         },
       });
@@ -162,6 +164,7 @@ export class BotRuntime implements RuntimeLifecycle {
         data: {
           tenant: tenantKey,
           update_type: updateType,
+          error: error instanceof Error ? error.message : 'unknown',
           message: error instanceof Error ? error.message : 'unknown',
         },
       });

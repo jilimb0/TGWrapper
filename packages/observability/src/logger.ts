@@ -107,7 +107,7 @@ export class EcsJsonLogger implements Logger {
     }
 
     const out: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(data)) {
+    for (const [key, value] of Object.entries(redactSensitiveData(data))) {
       out[`labels.${key}`] = value;
     }
     return out;

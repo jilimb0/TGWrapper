@@ -179,6 +179,7 @@ export class ApiClient {
             duration_ms: Date.now() - started,
             retry_ms: retryDelay ?? 0,
             retrying: shouldRetry,
+            error: error instanceof Error ? error.message : 'unknown',
             message: error instanceof Error ? error.message : 'unknown',
           },
         });

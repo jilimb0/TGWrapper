@@ -81,14 +81,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .artifacts/pack
-          for d in "." "packages/adapter-redis" "packages/observability"; do
+          while IFS= read -r d; do
             name="$(basename "$d")"
             [ "$d" = "." ] && name="root"
             echo "Checking pack contents in ${d}"
             (cd "${d}" && npm pack --dry-run --json 2>/dev/null | sed '/^\[WARN\]/d' > /tmp/pack.json)
             cp /tmp/pack.json ".artifacts/pack/${name}.json"
             node -e "const fs=require('fs');const pack=JSON.parse(fs.readFileSync('/tmp/pack.json','utf8'))[0];const files=new Set(pack.files.map(f=>f.path));const pkg=JSON.parse(fs.readFileSync('${d}/package.json','utf8'));const required=['package.json','dist/index.js','dist/index.d.ts'];for(const f of required){if(!files.has(f)){console.error('Missing packed file',f,'for',pkg.name);process.exit(1);}}console.log('Pack OK',pkg.name,pkg.version,'files=',pack.files.length);"
-          done
+          done < <(node scripts/list-publishable-packages.mjs --dirs --kind library)
 
       - run: |
           test -n "${ACTIONS_ID_TOKEN_REQUEST_URL}"
@@ -175,14 +175,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Write a flag artifact so published-smoke can decide whether to run.
-      # changesets/action sets outputs.published to a non-empty JSON array
-      # only when it actually called the publish script and packages went out.
+      # outputs.published is no use here: the action sets it from "New tag:" lines,
+      # which scripts/ci-publish.mjs does not print. The publish script runs only
+      # when no changesets are pending.
       - name: Write publish flag
         if: always()
         run: |
           mkdir -p .artifacts/publish-flag
-          PUBLISHED='${{ steps.changesets.outputs.published }}'
-          if [ -n "${PUBLISHED}" ] && [ "${PUBLISHED}" != "[]" ]; then
+          HAS_CHANGESETS='${{ steps.changesets.outputs.hasChangesets }}'
+          OUTCOME='${{ steps.changesets.outcome }}'
+          if [ "${OUTCOME}" = "success" ] && [ "${HAS_CHANGESETS}" = "false" ]; then
             echo "published=true" > .artifacts/publish-flag/flag.txt
           else
             echo "published=false" > .artifacts/publish-flag/flag.txt
@@ -198,7 +200,7 @@ jobs:
 
       - name: Confirm packages live on npm
         id: npm_confirm
-        if: steps.changesets.outputs.published != '' && steps.changesets.outputs.published != '[]'
+        if: steps.changesets.outputs.hasChangesets == 'false'
         run: |
           set -euo pipefail
           ALL_PUBLISHED=true

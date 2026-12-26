@@ -27,6 +27,11 @@
 - `@tgwrapper/core`: runtime/kernel/router/FSM contracts.
 - `@tgwrapper/adapter-redis`: Redis session adapter and storage guarantees.
 - `@tgwrapper/observability`: logging/metrics utilities.
+- `@tgwrapper/adapter-dynamodb`, `@tgwrapper/adapter-mongodb`, `@tgwrapper/adapter-sqlite`: session adapters.
+- `@tgwrapper/emulator`: in-memory Bot API for tests.
+- `@tgwrapper/markdown`: MarkdownV2 formatting.
+
+The list that CI publishes is `scripts/publishable-packages.mjs`.
 
 ## Release Flow
 
@@ -54,12 +59,18 @@
 
 ## npm OIDC Setup
 
-1. Open each package page in npm:
-   - `@tgwrapper/core`
-   - `@tgwrapper/adapter-redis`
-   - `@tgwrapper/observability`
+1. Open the npm page of each package listed in `scripts/publishable-packages.mjs`.
 2. In package settings, add a Trusted Publisher:
    - Provider: GitHub Actions
    - Repository: `jilimb0/TGWrapper`
    - Workflow: `Release`
 3. Save and run the `Release` workflow again.
+
+### New packages
+
+npm accepts a Trusted Publisher only for a package that already exists, so CI cannot make the first publish:
+
+1. Add the package to `scripts/publishable-packages.mjs` and to `scripts/check-package-size-budget.mjs`.
+2. Build it, run `pnpm pack` in its folder and publish the tarball by hand with `npm publish <file>.tgz --access public`.
+3. Add the Trusted Publisher: `npm trust github <package> --repo jilimb0/TGWrapper --file release.yml --allow-publish` (npm 11.15 or newer).
+4. Merge the version PR. From then on CI publishes the package.

@@ -134,6 +134,11 @@ Choose the canonical template matching your architecture:
 | [**`@tgwrapper/core`**](./README.md) (Core)                          | Stable API surface; see [docs/API_STABILITY.md](./docs/API_STABILITY.md) for the canonical stability policy.                         |
 | [**`@tgwrapper/adapter-redis`**](./packages/adapter-redis/README.md) | Redis-backed coordination layer; see [docs/API_STABILITY.md](./docs/API_STABILITY.md) for stability definitions.                     |
 | [**`@tgwrapper/observability`**](./packages/observability/README.md) | Telemetry layer with evolving trace schema; see [docs/API_STABILITY.md](./docs/API_STABILITY.md) for the canonical stability policy. |
+| [**`@tgwrapper/adapter-dynamodb`**](./packages/adapter-dynamodb/README.md) | DynamoDB session storage with atomic compare-and-set. |
+| [**`@tgwrapper/adapter-mongodb`**](./packages/adapter-mongodb/README.md) | MongoDB session storage with atomic compare-and-set. |
+| [**`@tgwrapper/adapter-sqlite`**](./packages/adapter-sqlite/README.md) | Session storage in the built-in `node:sqlite`, for a bot on one machine. |
+| [**`@tgwrapper/emulator`**](./packages/emulator/README.md) | In-memory Bot API for tests; covers the most common methods only. |
+| [**`@tgwrapper/markdown`**](./packages/markdown/README.md) | MarkdownV2 escaping and formatting helpers. |
 
 For the platform-wide truth table, see [Platform Guarantees](./docs/PLATFORM_GUARANTEES.md), [Compatibility Matrix](./docs/COMPATIBILITY_MATRIX.md), and [Deployment Profiles](./docs/DEPLOYMENT_PROFILES.md).
 

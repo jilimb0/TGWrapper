@@ -63,6 +63,9 @@ The following exports from `@tgwrapper/core` are considered **stable** and will 
 | `@tgwrapper/adapter-redis` | Stable (v0.9+) | Redis storage, rate limiting, caching |
 | `@tgwrapper/adapter-dynamodb` | Stable (v0.2+) | DynamoDB conditional CAS session storage |
 | `@tgwrapper/adapter-mongodb` | Stable (v0.2+) | MongoDB versioned `findOneAndUpdate` session storage |
+| `@tgwrapper/adapter-sqlite` | Beta (v0.2+) | Session storage in the built-in `node:sqlite` |
+| `@tgwrapper/emulator` | Beta (v0.2+) | In-memory Bot API for tests |
+| `@tgwrapper/markdown` | Beta (v0.2+) | MarkdownV2 escaping and formatting |
 | `@tgwrapper/observability` | Stable (v0.10+) | Tracing, metrics, structured logging, memory profiler |
 
 ## Beta / Internal Exports

@@ -203,5 +203,18 @@ describe('TMA (Telegram Mini Apps) module', () => {
       await bridge.deleteSession(987654321);
       expect(await bridge.getSession(987654321)).toBeNull();
     });
+
+    it('does not lose one of two concurrent updates', async () => {
+      const storage = new MemorySessionStorage<{ count: number; version: number }>();
+      const bridge = new TmaSessionBridge(storage);
+      const increment = () =>
+        bridge.updateSession(1, (curr) => ({
+          count: (curr?.count ?? 0) + 1,
+          version: curr?.version ?? 0,
+        }));
+      await Promise.all([increment(), increment()]);
+      await Promise.all([increment(), increment()]);
+      expect(await bridge.getSession(1)).toEqual({ count: 4, version: 4 });
+    });
   });
 });

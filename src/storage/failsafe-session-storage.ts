@@ -13,6 +13,10 @@ const NOOP_LOGGER = { warn: () => {} };
  * Wraps a primary SessionStorage with automatic fallback to MemorySessionStorage.
  * If the primary throws, it logs a warning once and uses in-memory storage.
  * After retryAfterMs, it tries the primary again.
+ *
+ * The fallback starts empty, is not shared between instances, and is not copied back: during an
+ * outage every session looks new, and what was written meanwhile is lost on recovery. Check
+ * `degraded` before anything that must not run on a blank session, such as payments or approvals.
  */
 export class FailsafeSessionStorage<TSession extends { version: number }>
   implements SessionStorage<TSession>
@@ -29,6 +33,11 @@ export class FailsafeSessionStorage<TSession extends { version: number }>
     this.memory = new MemorySessionStorage();
     this.logger = options.logger ?? NOOP_LOGGER;
     this.retryAfterMs = options.retryAfterMs ?? 5_000;
+  }
+
+  /** True while calls are served from the in-memory fallback. */
+  public get degraded(): boolean {
+    return this.failed;
   }
 
   private usePrimary(): boolean {

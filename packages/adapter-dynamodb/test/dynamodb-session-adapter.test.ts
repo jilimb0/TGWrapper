@@ -2,17 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { DynamoDBClient, GetItemCommand, PutItemCommand, DeleteItemCommand } from '@aws-sdk/client-dynamodb';
 import { DynamoDBSessionAdapter } from '../src/dynamodb-session-adapter.js';
 
-vi.mock('@aws-sdk/client-dynamodb', async (importOriginal) => {
-  const actual = await importOriginal();
-  return {
-    ...(actual as object),
-    DynamoDBClient: vi.fn().mockImplementation(() => ({
-      send: vi.fn(),
-      destroy: vi.fn(),
-    })),
-  };
-});
-
 interface TestSession {
   version: number;
   value: string;
@@ -24,11 +13,8 @@ describe('DynamoDBSessionAdapter', () => {
 
   beforeEach(() => {
     mockSend = vi.fn();
-    vi.mocked(DynamoDBClient).mockImplementation(
-      () => ({ send: mockSend, destroy: vi.fn() }) as unknown as DynamoDBClient,
-    );
     adapter = new DynamoDBSessionAdapter({
-      region: 'us-east-1',
+      client: { send: mockSend, destroy: vi.fn() } as unknown as DynamoDBClient,
       tenantId: 't1',
       botId: 'b1',
     });
@@ -159,6 +145,34 @@ describe('DynamoDBSessionAdapter', () => {
   describe('destroy', () => {
     it('closes the DynamoDB client', () => {
       expect(() => adapter.destroy()).not.toThrow();
+    });
+  });
+
+  describe('create condition and expiry', () => {
+    const item = (ttl: number) => ({
+      Item: {
+        value: { M: { version: { N: '2' }, value: { S: 'old' } } },
+        version: { N: '2' },
+        ttl: { N: String(ttl) },
+      },
+    });
+    const nowSeconds = () => Math.floor(Date.now() / 1000);
+
+    it('never sends an empty ExpressionAttributeValues, which DynamoDB rejects', async () => {
+      mockSend.mockResolvedValue({});
+      await adapter.compareAndSet('k1', 0, { version: 1, value: 'first' });
+      const { input } = mockSend.mock.calls[0][0];
+      expect(input.ConditionExpression).toBe('attribute_not_exists(#pk) OR #ttl <= :now');
+      expect(input.ExpressionAttributeNames).toEqual({ '#pk': 'pk', '#ttl': 'ttl' });
+      expect(Number(input.ExpressionAttributeValues[':now'].N)).toBeCloseTo(nowSeconds(), -1);
+    });
+
+    it('does not serve an expired session that DynamoDB has not deleted yet', async () => {
+      mockSend.mockResolvedValue(item(nowSeconds() - 1));
+      expect(await adapter.get('k1')).toBeNull();
+      expect(await adapter.getWithVersion('k1')).toBeNull();
+      mockSend.mockResolvedValue(item(nowSeconds() + 60));
+      expect(await adapter.get('k1')).toEqual({ version: 2, value: 'old' });
     });
   });
 });

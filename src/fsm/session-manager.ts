@@ -54,6 +54,11 @@ export class SessionManager<TState extends string, TData extends JsonObject> {
     };
   }
 
+  /** Unlike `load`, does not create the session. */
+  public async exists(sessionKey: string): Promise<boolean> {
+    return (await this.storage.getWithVersion(sessionKey)) !== null;
+  }
+
   public async runInSession<TResult>(
     sessionKey: string,
     runner: (session: SessionEnvelope<TState, TData>) => Promise<TResult>,

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  type Context,
   answerPreCheckoutQuery,
   buildStarsInvoicePayload,
   createPaymentMiddleware,
@@ -109,5 +110,44 @@ describe('Telegram Stars Payments module', () => {
 
     expect(onSuccessfulPayment).toHaveBeenCalledWith(paymentData, 999);
     expect(nextCalled).toBe(true);
+  });
+
+  describe('payment ledger', () => {
+    const payment = { telegram_payment_charge_id: 'ch_1' };
+    const ctx = { update: {}, successfulPayment: payment, fromId: 9 } as unknown as Context;
+    const setup = () => {
+      const claimed = new Set<string>();
+      const paymentLedger = {
+        claim: async (id: string) => !claimed.has(id) && Boolean(claimed.add(id)),
+        release: async (id: string) => {
+          claimed.delete(id);
+        },
+      };
+      const onSuccessfulPayment = vi.fn(async () => undefined);
+      return {
+        onSuccessfulPayment,
+        middleware: createPaymentMiddleware({ onSuccessfulPayment, paymentLedger }),
+      };
+    };
+
+    it('credits a redelivered payment once and still calls next', async () => {
+      const { middleware, onSuccessfulPayment } = setup();
+      const failing = async () => {
+        throw new Error('later handler');
+      };
+      await expect(middleware(ctx, failing)).rejects.toThrow('later handler');
+      const next = vi.fn(async () => undefined);
+      await middleware(ctx, next);
+      expect(onSuccessfulPayment).toHaveBeenCalledTimes(1);
+      expect(next).toHaveBeenCalledTimes(1);
+    });
+
+    it('lets a redelivery try again when crediting itself failed', async () => {
+      const { middleware, onSuccessfulPayment } = setup();
+      onSuccessfulPayment.mockRejectedValueOnce(new Error('db down'));
+      await expect(middleware(ctx, async () => undefined)).rejects.toThrow('db down');
+      await middleware(ctx, async () => undefined);
+      expect(onSuccessfulPayment).toHaveBeenCalledTimes(2);
+    });
   });
 });

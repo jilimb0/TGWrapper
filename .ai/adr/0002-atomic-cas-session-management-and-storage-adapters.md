@@ -23,6 +23,8 @@ Mainstream Telegram libraries (Telegraf, Grammy) rely on naive session middlewar
 - **MUST:** Enforce that all session state mutations go through `SessionManager.runInSession` or explicit `compareAndSet(key, expectedVersion, nextState)`.
 - **MUST:** Ensure all storage adapters implement the canonical `SessionStorage` interface contract with version increments on each successful mutation.
 - **MUST:** Support multi-tenant key namespacing in all session keys (`${tenantId}:${botId}:${sessionId}`).
+- **MUST:** `FailsafeSessionStorage` stays a best-effort fallback: it starts empty, is per process and is not replayed after recovery. Check its `degraded` flag before payments or approvals.
+- **MUST:** Never serve an expired session, even if the database has not deleted it yet, and allow it to be created again.
 - **MUST NOT:** Never implement or re-introduce blind `set(key, state)` overwrites that bypass version comparison in multi-instance adapters.
 
 ## Considered Options & Rejected Alternatives

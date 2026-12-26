@@ -77,7 +77,9 @@ export function isValidTonAddress(address: string): boolean {
 }
 
 /**
- * Validates domain and parses sign_data payload from WidgetQueryTypeSignData.
+ * Parses the sign_data payload of WidgetQueryTypeSignData and compares its domain.
+ * It checks NO signature: `verified` means only that the domain matches, and anyone can write such
+ * JSON. Never treat the result as proof that the user owns a wallet.
  * Telegram Bot API 10.4 signs data for domain `bot<bot_id>`.
  */
 export function verifyTonWalletSignData(

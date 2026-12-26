@@ -60,6 +60,13 @@ export class CircuitBreaker {
     }
   }
 
+  /** Frees the slot of a request that says nothing about upstream health. */
+  public onAborted(): void {
+    if (this.state === 'half_open') {
+      this.halfOpenRequests = Math.max(0, this.halfOpenRequests - 1);
+    }
+  }
+
   public snapshot(): { state: CircuitState; failures: number } {
     return {
       state: this.state,

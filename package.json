@@ -93,7 +93,7 @@
     "verify:release": "node scripts/verify-release.mjs",
     "benchmark:trend:release": "BENCHMARK_MIN_RATIO=0.55 BENCHMARK_MIN_UPS=180000 node scripts/check-benchmark-trend.mjs",
     "telegram:schema:coverage:full:check": "node scripts/check-telegram-schema-full-coverage.mjs",
-    "build:esm": "tsc -p tsconfig.json",
+    "build:esm": "tsc -p tsconfig.json && tsc -p tsconfig.esm-js.json",
     "build:cjs": "tsc -p tsconfig.cjs.json && node -e \"fs.writeFileSync('dist-cjs/package.json', JSON.stringify({ type: 'commonjs' }, null, 2))\"",
     "verify:precommit": "node scripts/check-precommit-deps.mjs",
     "hooks:install": "git config core.hooksPath .githooks",

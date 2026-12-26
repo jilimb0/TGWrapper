@@ -20,7 +20,8 @@ export class WebhookHandler {
     };
   }
 
-  public async handle(request: WebhookRequest): Promise<WebhookResponse> {
+  /** Method and secret check. It needs no body, so adapters can run it before reading one. */
+  public reject(request: Omit<WebhookRequest, 'rawBody'>): WebhookResponse | null {
     if (request.method.toUpperCase() !== 'POST') {
       return this.response(405, { error: 'method_not_allowed' });
     }
@@ -28,6 +29,14 @@ export class WebhookHandler {
     const headerValue = this.readHeader(request.headers, this.options.secretHeader);
     if (!headerValue || !timingSafeSecretEqual(headerValue, this.options.secretToken)) {
       return this.response(401, { error: 'invalid_signature' });
+    }
+    return null;
+  }
+
+  public async handle(request: WebhookRequest): Promise<WebhookResponse> {
+    const rejected = this.reject(request);
+    if (rejected) {
+      return rejected;
     }
 
     let parsed: unknown;

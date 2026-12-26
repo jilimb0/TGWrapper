@@ -44,6 +44,7 @@ Current Version: **v0.21.1** · Node.js: **>=24.0** · Status: **Production Read
 - [x] **Benchmark Trend Dashboard:** Automated tracking of updates-per-second (UPS) and memory footprints (`scripts/update-benchmark-dashboard.mjs`, `docs/benchmarks/index.html`) published to GitHub Pages on release.
 - [x] **Local Webhook Simulator:** CLI simulator (`scripts/webhook-simulator.mjs`, `pnpm sim:webhook`) to replay and fuzz webhook events locally without tunneling services (ngrok/localtunnel).
 - [x] **v1.0.0 Release Verification:** Formal API snapshot coverage (`.`, `./tma`, `./payments`), stability audit (`docs/API_STABILITY.md`), and package budget validation across all adapters (version bump deferred).
+- [x] **Telegram MarkdownV2 & Entity Formatter:** `@tgwrapper/markdown` (shipped in `packages/markdown`).
 
 ---
 
@@ -51,7 +52,7 @@ Current Version: **v0.21.1** · Node.js: **>=24.0** · Status: **Production Read
 
 ### v1.1 — Extended Storage & Edge Runtimes
 - [ ] **PostgreSQL Session Adapter:** `@tgwrapper/adapter-postgres` utilizing `SELECT FOR UPDATE` or version-based CAS.
-- [ ] **SQLite / LibSQL Session Adapter:** `@tgwrapper/adapter-sqlite` optimized for single-node edge or embedded environments.
+- [x] **SQLite / LibSQL Session Adapter:** `@tgwrapper/adapter-sqlite` (shipped in `packages/adapter-sqlite`).
 - [ ] **Edge Runtime Presets:** Dedicated starter configurations for Deno Deploy, Fastly Compute, and Bun.
 - [ ] **Distributed Sliding-Window Rate Limiter:** Redis-backed sliding-window rate limiting for per-user and per-chat quotas.
 
@@ -59,4 +60,4 @@ Current Version: **v0.21.1** · Node.js: **>=24.0** · Status: **Production Read
 - [ ] **Visual FSM Flow Builder:** Interactive web-based or schema-driven state machine designer.
 - [ ] **Bot Marketplace & Plugin Registry:** Discoverable modular plugins for common Telegram workflows (auth, subscriptions, admin tools).
 - [ ] **Deno Runtime Direct Packaging:** First-class npm/jsr distribution targeting native Deno runtimes.
-- [ ] **Local Emulation Suite:** High-fidelity Telegram Bot API mock server for comprehensive end-to-end testing.
+- [x] **Local Emulation Suite:** `@tgwrapper/emulator` (shipped in `packages/emulator`).

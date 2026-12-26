@@ -1,11 +1,14 @@
 export type { ApiGatewayV2Event, ApiGatewayV2Response } from './adapters/aws-lambda-handler.js';
 export { AwsLambdaHandler } from './adapters/aws-lambda-handler.js';
 export { CloudflareWorkerHandler } from './adapters/cloudflare-worker-handler.js';
-export { NodeHttpHandler } from './adapters/node-http-handler.js';
+export { NodeHttpHandler, type NodeHttpHandlerOptions } from './adapters/node-http-handler.js';
 export { WebhookHandler } from './adapters/webhook-handler.js';
 export {
   ApprovalGateBotBridge,
+  type ApprovalGateBridgeOptions,
   type ApprovalGateData,
+  type GateAuthorizer,
+  type GateConflictReason,
   type DecideGateCasOptions,
   type GateDecisionCachedResult,
   type GateDecisionResult,

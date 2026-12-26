@@ -1,4 +1,4 @@
-import { MongoClient, type Db, type Collection } from 'mongodb';
+import { MongoClient, type Db, type Collection, type Filter } from 'mongodb';
 import type {
   CasResult,
   MongoDBAdapterOptions,
@@ -16,7 +16,8 @@ interface SessionDocument<TSession> {
   _id: string;
   value: TSession;
   version: number;
-  ttl?: number;
+  /** Expiry time. Versions up to 0.2.1 stored epoch seconds, which a TTL index ignores. */
+  ttl?: Date | number;
 }
 
 /**
@@ -44,14 +45,14 @@ export class MongoDBSessionAdapter<TSession extends { version: number }>
 
     if (options.db) {
       this.client = null;
-      this.collection = Promise.resolve(
-        options.db.collection<SessionDocument<TSession>>(
-          options.collectionName ?? DEFAULT_COLLECTION_NAME,
-        ),
-      );
+      this.collection = this.initCollection(options.db, options.collectionName);
     } else if (options.connectionUrl && options.dbName) {
-      this.client = new MongoClient(options.connectionUrl);
-      this.collection = this.initCollection(options.dbName, options.collectionName);
+      const { dbName, collectionName } = options;
+      const client = new MongoClient(options.connectionUrl);
+      this.client = client;
+      this.collection = client
+        .connect()
+        .then(() => this.initCollection(client.db(dbName), collectionName));
     } else {
       throw new Error('Either db or connectionUrl + dbName must be provided');
     }
@@ -60,7 +61,7 @@ export class MongoDBSessionAdapter<TSession extends { version: number }>
   public async get(key: string): Promise<TSession | null> {
     const coll = await this.collection;
     const doc = await coll.findOne({ [FIELD_KEY]: this.fullKey(key) });
-    return doc?.value ?? null;
+    return doc && !isExpired(doc.ttl) ? doc.value : null;
   }
 
   public async set(key: string, value: TSession): Promise<void> {
@@ -71,7 +72,7 @@ export class MongoDBSessionAdapter<TSession extends { version: number }>
       version: value.version,
     };
     if (this.ttlSeconds > 0) {
-      doc[FIELD_TTL] = Math.floor(Date.now() / 1000) + this.ttlSeconds;
+      doc[FIELD_TTL] = new Date(Date.now() + this.ttlSeconds * 1000);
     }
     await coll.replaceOne({ [FIELD_KEY]: doc._id }, doc, { upsert: true });
   }
@@ -105,10 +106,16 @@ export class MongoDBSessionAdapter<TSession extends { version: number }>
         version: nextValue.version,
       };
       if (this.ttlSeconds > 0) {
-        doc[FIELD_TTL] = Math.floor(Date.now() / 1000) + this.ttlSeconds;
+        doc[FIELD_TTL] = new Date(Date.now() + this.ttlSeconds * 1000);
       }
 
       try {
+        // The TTL monitor runs only once a minute, and never removes the old numeric values.
+        const now = Date.now();
+        await coll.deleteOne({
+          _id: fullKey,
+          $or: [{ ttl: { $lte: new Date(now) } }, { ttl: { $lte: Math.floor(now / 1000) } }],
+        } as Filter<SessionDocument<TSession>>);
         await coll.insertOne(doc);
         return { ok: true };
       } catch (error: unknown) {
@@ -127,7 +134,7 @@ export class MongoDBSessionAdapter<TSession extends { version: number }>
       [FIELD_VERSION]: nextValue.version,
     };
     if (this.ttlSeconds > 0) {
-      update[FIELD_TTL] = Math.floor(Date.now() / 1000) + this.ttlSeconds;
+      update[FIELD_TTL] = new Date(Date.now() + this.ttlSeconds * 1000);
     }
 
     const result = await coll.findOneAndUpdate(
@@ -157,11 +164,9 @@ export class MongoDBSessionAdapter<TSession extends { version: number }>
   }
 
   private async initCollection(
-    dbName: string,
+    db: Db,
     collectionName?: string,
   ): Promise<Collection<SessionDocument<TSession>>> {
-    await this.client!.connect();
-    const db = this.client!.db(dbName);
     const coll = db.collection<SessionDocument<TSession>>(
       collectionName ?? DEFAULT_COLLECTION_NAME,
     );
@@ -177,6 +182,13 @@ export class MongoDBSessionAdapter<TSession extends { version: number }>
 
     return coll;
   }
+}
+
+function isExpired(ttl: Date | number | undefined): boolean {
+  if (ttl === undefined) {
+    return false;
+  }
+  return (ttl instanceof Date ? ttl.getTime() : ttl * 1000) <= Date.now();
 }
 
 function isDuplicateKey(error: unknown): boolean {

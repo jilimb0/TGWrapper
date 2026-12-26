@@ -2,14 +2,35 @@
   "name": "@tgwrapper/adapter-sqlite",
   "version": "0.1.0",
   "description": "Zero-dependency SQLite storage adapter for TGWrapper sessions using Node's built-in node:sqlite",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jilimb0/TGWrapper"
+  },
   "license": "Apache-2.0",
+  "homepage": "https://github.com/jilimb0/TGWrapper/tree/main/packages/adapter-sqlite#readme",
+  "bugs": {
+    "url": "https://github.com/jilimb0/TGWrapper/issues"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/jilimb0"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "sqlite",
+    "session",
+    "fsm",
+    "tgwrapper"
+  ],
   "type": "module",
-  "main": "./dist/index.js",
+  "main": "./dist-cjs/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "require": "./dist-cjs/index.js"
     }
   },
   "sideEffects": false,
@@ -17,13 +38,20 @@
     "node": ">=24.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "pnpm build:esm && pnpm build:cjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --root . src/sqlite-session-adapter.test.ts"
+    "test": "vitest run --root . src/sqlite-session-adapter.test.ts",
+    "prepublishOnly": "node ../../scripts/enforce-ci-publish.mjs",
+    "build:esm": "tsc -p tsconfig.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json && node -e \"fs.writeFileSync('dist-cjs/package.json', JSON.stringify({ type: 'commonjs' }, null, 2))\""
   },
   "files": [
     "dist/**/*.js",
     "dist/**/*.d.ts",
+    "dist-cjs/**/*",
     "README.md"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

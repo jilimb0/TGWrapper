@@ -34,6 +34,24 @@ const budgets = [
     name: '@tgwrapper/adapter-mongodb',
     maxPackageSizeBytes: 20_000,
     maxUnpackedSizeBytes: 85_000
+  },
+  {
+    dir: 'packages/adapter-sqlite',
+    name: '@tgwrapper/adapter-sqlite',
+    maxPackageSizeBytes: 10_000,
+    maxUnpackedSizeBytes: 40_000
+  },
+  {
+    dir: 'packages/emulator',
+    name: '@tgwrapper/emulator',
+    maxPackageSizeBytes: 10_000,
+    maxUnpackedSizeBytes: 40_000
+  },
+  {
+    dir: 'packages/markdown',
+    name: '@tgwrapper/markdown',
+    maxPackageSizeBytes: 10_000,
+    maxUnpackedSizeBytes: 40_000
   }
 ];
 

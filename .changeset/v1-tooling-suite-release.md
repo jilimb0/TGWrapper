@@ -1,8 +1,8 @@
 ---
-"@tgwrapper/core": major
-"@tgwrapper/emulator": major
-"@tgwrapper/adapter-sqlite": major
-"@tgwrapper/markdown": major
+"@tgwrapper/core": minor
+"@tgwrapper/emulator": minor
+"@tgwrapper/adapter-sqlite": minor
+"@tgwrapper/markdown": minor
 ---
 
-v1.0.0 release readiness: stabilizes Bot API 10.x/10.4, TMA & Stars payments, CAS approval gates, zero-dependency `@tgwrapper/emulator`, Node built-in `node:sqlite` session adapter (`@tgwrapper/adapter-sqlite`), and `@tgwrapper/markdown` formatter.
+Support for Telegram Bot API 10.x, Mini Apps, Stars payments and CAS approval gates. New packages: `@tgwrapper/emulator` (in-memory Bot API for tests), `@tgwrapper/adapter-sqlite` (sessions in the built-in `node:sqlite`) and `@tgwrapper/markdown` (MarkdownV2 formatting).

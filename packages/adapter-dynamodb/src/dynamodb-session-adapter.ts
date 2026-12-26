@@ -29,7 +29,7 @@ const ATTR_TTL = 'ttl';
  *   SK = "{key}"
  *
  * CAS is implemented using ConditionExpression:
- *   - Create: attribute_not_exists(PK) AND attribute_not_exists(SK)
+ *   - Create: attribute_not_exists(PK), or an expired item DynamoDB has not deleted yet
  *   - Update: #version == :expectedVersion
  */
 export class DynamoDBSessionAdapter<TSession extends { version: number }>
@@ -65,6 +65,10 @@ export class DynamoDBSessionAdapter<TSession extends { version: number }>
     }
 
     const item = unmarshall(result.Item) as Record<string, unknown>;
+    const ttl = item[ATTR_TTL];
+    if (typeof ttl === 'number' && ttl <= nowSeconds()) {
+      return null;
+    }
     return item[ATTR_VALUE] as TSession;
   }
 
@@ -74,7 +78,7 @@ export class DynamoDBSessionAdapter<TSession extends { version: number }>
       [SK]: key,
       [ATTR_VALUE]: value,
       [ATTR_VERSION]: value.version,
-      ...(this.ttlSeconds > 0 ? { [ATTR_TTL]: Math.floor(Date.now() / 1000) + this.ttlSeconds } : {}),
+      ...(this.ttlSeconds > 0 ? { [ATTR_TTL]: nowSeconds() + this.ttlSeconds } : {}),
     } as Record<string, unknown>, { removeUndefinedValues: true });
 
     await this.client.send(
@@ -115,7 +119,7 @@ export class DynamoDBSessionAdapter<TSession extends { version: number }>
     };
 
     if (this.ttlSeconds > 0) {
-      rawItem[ATTR_TTL] = Math.floor(Date.now() / 1000) + this.ttlSeconds;
+      rawItem[ATTR_TTL] = nowSeconds() + this.ttlSeconds;
     }
 
     try {
@@ -125,7 +129,7 @@ export class DynamoDBSessionAdapter<TSession extends { version: number }>
           Item: marshall(rawItem, { removeUndefinedValues: true }) as Record<string, AttributeValue>,
           ConditionExpression:
             expectedVersion === 0
-              ? 'attribute_not_exists(#pk) AND attribute_not_exists(#sk)'
+              ? 'attribute_not_exists(#pk) OR #ttl <= :now'
               : '#version = :expectedVersion',
           ExpressionAttributeNames: this.conditionExpressionNames(expectedVersion),
           ExpressionAttributeValues: this.conditionExpressionValues(expectedVersion) as Record<string, AttributeValue>,
@@ -158,17 +162,21 @@ export class DynamoDBSessionAdapter<TSession extends { version: number }>
 
   private conditionExpressionNames(expectedVersion: number): Record<string, string> {
     if (expectedVersion === 0) {
-      return { '#pk': PK, '#sk': SK };
+      return { '#pk': PK, '#ttl': ATTR_TTL };
     }
     return { '#version': ATTR_VERSION };
   }
 
   private conditionExpressionValues(expectedVersion: number): Record<string, AttributeValue> {
     if (expectedVersion === 0) {
-      return {};
+      return { ':now': marshall(nowSeconds()) as unknown as AttributeValue };
     }
     return { ':expectedVersion': marshall(expectedVersion) as unknown as AttributeValue };
   }
+}
+
+function nowSeconds(): number {
+  return Math.floor(Date.now() / 1000);
 }
 
 function isConditionalCheckFailed(error: unknown): boolean {

@@ -28,7 +28,10 @@ export interface RetryOptions {
   maxRetries: number;
   baseDelayMs: number;
   maxDelayMs: number;
+  /** @deprecated Ignored: the backoff always uses full jitter. */
   jitterRatio: number;
+  /** Longest `retry_after` of a 429 to wait for; a longer one rejects at once. Default: 30 s. */
+  maxRetryAfterMs?: number;
 }
 
 export interface CircuitBreakerOptions {

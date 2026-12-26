@@ -64,7 +64,11 @@ describe('BotRuntime lifecycle and hooks', () => {
 
     runtime.onError(onErrorSubscription);
 
-    await expect(runtime.start()).rejects.toThrow('boom');
+    const started = runtime.start();
+    await vi.waitFor(() => expect(onErrorSubscription).toHaveBeenCalled());
+    expect(runtime.isRunning()).toBe(true);
+    await runtime.stop();
+    await started;
     expect(onUpdate).toHaveBeenCalledTimes(1);
     expect(onErrorHook).toHaveBeenCalledTimes(1);
     expect(onErrorSubscription).toHaveBeenCalledTimes(1);

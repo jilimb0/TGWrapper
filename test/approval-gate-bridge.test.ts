@@ -23,7 +23,9 @@ describe('ApprovalGateBotBridge', () => {
         ...initialOverrides,
       }),
     });
-    const bridge = new ApprovalGateBotBridge(sessionManager);
+    const bridge = new ApprovalGateBotBridge(sessionManager, {
+      authorize: (userId) => userId === '987654321',
+    });
     return { storage, sessionManager, bridge };
   }
 
@@ -47,6 +49,7 @@ describe('ApprovalGateBotBridge', () => {
   describe('decideGateCas', () => {
     it('supports backward-compatible positional arguments including STEERED instruction', async () => {
       const { bridge, sessionManager } = createBridge();
+      await sessionManager.load('gate:1');
 
       const result = await bridge.decideGateCas(
         'gate:1',
@@ -70,6 +73,7 @@ describe('ApprovalGateBotBridge', () => {
 
     it('persists idempotencyKey, scope SINGLE_SYMBOL, symbol, and maxSlippageBps', async () => {
       const { bridge, sessionManager } = createBridge();
+      await sessionManager.load('gate:1');
 
       const result = await bridge.decideGateCas('gate:1', 1, 'APPROVED', 'operator-1', {
         idempotencyKey: 'idem-single-1',
@@ -95,6 +99,7 @@ describe('ApprovalGateBotBridge', () => {
 
     it('supports scope ALL_POSITIONS with maxSlippageBps', async () => {
       const { bridge, sessionManager } = createBridge();
+      await sessionManager.load('gate:all');
 
       const result = await bridge.decideGateCas(
         'gate:all',
@@ -122,6 +127,7 @@ describe('ApprovalGateBotBridge', () => {
 
     it('returns cached idempotent result on repeated idempotencyKey without double mutation', async () => {
       const { bridge, sessionManager, storage } = createBridge();
+      await sessionManager.load('gate:idem');
       const casSpy = vi.spyOn(storage, 'compareAndSet');
 
       const first = await bridge.decideGateCas('gate:idem', 1, 'APPROVED', 'operator-1', {
@@ -158,6 +164,7 @@ describe('ApprovalGateBotBridge', () => {
 
     it('enforces atomic CAS expectedVersion check and rejects stale version without mutation', async () => {
       const { bridge, sessionManager } = createBridge();
+      await sessionManager.load('gate:cas');
 
       const first = await bridge.decideGateCas('gate:cas', 1, 'APPROVED', 'operator-1', {
         idempotencyKey: 'idem-cas-1',
@@ -185,6 +192,7 @@ describe('ApprovalGateBotBridge', () => {
 
     it('handles concurrent decideGateCas calls with same idempotencyKey without double mutation', async () => {
       const { bridge, sessionManager } = createBridge();
+      await sessionManager.load('gate:concurrent-idem');
 
       const [r1, r2] = await Promise.all([
         bridge.decideGateCas('gate:concurrent-idem', 1, 'APPROVED', 'operator-1', {
@@ -270,6 +278,7 @@ describe('ApprovalGateBotBridge', () => {
 
     it('validates HMAC-SHA256 initData, runs atomic CAS via SessionManager.runInSession, and stores decision fields', async () => {
       const { bridge, sessionManager } = createBridge();
+      await sessionManager.load('gate:tma-valid');
       const runSpy = vi.spyOn(sessionManager, 'runInSession');
 
       const nowSeconds = 1700000000;
@@ -306,6 +315,7 @@ describe('ApprovalGateBotBridge', () => {
 
     it('enforces idempotency on repeated idempotencyKey without double mutation', async () => {
       const { bridge, sessionManager, storage } = createBridge();
+      await sessionManager.load('gate:tma-idem');
       const casSpy = vi.spyOn(storage, 'compareAndSet');
 
       const nowSeconds = 1700000000;
@@ -358,6 +368,7 @@ describe('ApprovalGateBotBridge', () => {
 
     it('enforces atomic CAS expectedVersion check via SessionManager.runInSession on TMA decision', async () => {
       const { bridge, sessionManager } = createBridge();
+      await sessionManager.load('gate:tma-cas');
 
       // Advance gate via Telegram bot callback first (version 1 -> 2)
       const botDecision = await bridge.decideGateCas('gate:tma-cas', 1, 'REJECTED', 'bot-user', {
@@ -392,6 +403,60 @@ describe('ApprovalGateBotBridge', () => {
       expect(loaded.version).toBe(2);
       expect(loaded.value.data.status).toBe('REJECTED');
       expect(loaded.value.data.decidedByUserId).toBe('bot-user');
+    });
+  });
+
+  describe('who may decide what', () => {
+    const now = 1_700_000_000;
+    const decide = (bridge: ApprovalGateBotBridge, userId: number, expectedVersion = 1) =>
+      bridge.verifyAndDecideTmaGate(
+        createSignedInitData(now, { id: userId, first_name: 'X' }),
+        botToken,
+        {
+          sessionKey: 'gate:auth',
+          expectedVersion,
+          decision: 'APPROVED',
+          currentTimeMs: now * 1000,
+        },
+      );
+
+    it('refuses a Telegram user who is not an approver', async () => {
+      const { bridge, sessionManager } = createBridge();
+      await sessionManager.load('gate:auth');
+      expect(await decide(bridge, 666)).toMatchObject({
+        applied: false,
+        conflictReason: 'FORBIDDEN',
+      });
+      expect((await sessionManager.load('gate:auth')).value.data.status).toBe('PENDING');
+    });
+
+    it('refuses every Mini App user when no authorize callback is given', async () => {
+      const { sessionManager } = createBridge();
+      await sessionManager.load('gate:auth');
+      const result = await decide(new ApprovalGateBotBridge(sessionManager), 987654321);
+      expect(result.conflictReason).toBe('FORBIDDEN');
+    });
+
+    it('does not flip a decided gate, even with the current version', async () => {
+      const { bridge, sessionManager } = createBridge();
+      await sessionManager.load('gate:final');
+      await bridge.decideGateCas('gate:final', 1, 'APPROVED', 'operator-1');
+      expect(await bridge.decideGateCas('gate:final', 2, 'REJECTED', 'operator-2')).toEqual({
+        applied: false,
+        newVersion: 2,
+        conflictReason: 'ALREADY_DECIDED',
+      });
+      expect((await sessionManager.load('gate:final')).value.data.status).toBe('APPROVED');
+    });
+
+    it('does not create a gate that was never opened', async () => {
+      const { bridge, storage } = createBridge();
+      expect(await bridge.decideGateCas('gate:none', 1, 'APPROVED', 'operator-1')).toEqual({
+        applied: false,
+        newVersion: 0,
+        conflictReason: 'GATE_NOT_FOUND',
+      });
+      expect(await storage.get('gate:none')).toBeNull();
     });
   });
 });

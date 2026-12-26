@@ -10,10 +10,27 @@ export type GateDecisionScope = 'ALL_POSITIONS' | 'SINGLE_SYMBOL';
 
 export type GateDecisionStatus = 'APPROVED' | 'REJECTED' | 'STEERED';
 
+export type GateConflictReason =
+  | 'VERSION_MISMATCH'
+  | 'GATE_NOT_FOUND'
+  | 'ALREADY_DECIDED'
+  | 'FORBIDDEN';
+
+/** Decides whether this user may decide this gate. */
+export type GateAuthorizer = (
+  userId: string,
+  gate: Readonly<ApprovalGateData>,
+) => boolean | Promise<boolean>;
+
+export interface ApprovalGateBridgeOptions {
+  /** Checked for Mini App decisions. Without it every one of them is refused. */
+  authorize?: GateAuthorizer;
+}
+
 export interface GateDecisionCachedResult extends JsonObject {
   applied: boolean;
   newVersion: number;
-  conflictReason?: 'VERSION_MISMATCH' | 'GATE_NOT_FOUND';
+  conflictReason?: GateConflictReason;
 }
 
 export interface ApprovalGateData extends JsonObject {
@@ -36,7 +53,7 @@ export interface GateDecisionResult {
   applied: boolean;
   newVersion: number;
   idempotentHit?: boolean;
-  conflictReason?: 'VERSION_MISMATCH' | 'GATE_NOT_FOUND';
+  conflictReason?: GateConflictReason;
 }
 
 export interface DecideGateCasOptions {
@@ -45,6 +62,8 @@ export interface DecideGateCasOptions {
   scope?: GateDecisionScope | undefined;
   symbol?: string | undefined;
   maxSlippageBps?: number | undefined;
+  /** Checked before anything about the gate is returned or changed. */
+  authorize?: GateAuthorizer | undefined;
 }
 
 export interface TmaGateDecisionInput {
@@ -127,14 +146,20 @@ function findCachedDecision(
 
 export class ApprovalGateBotBridge {
   private readonly sessionManager: SessionManager<string, ApprovalGateData>;
+  private readonly authorize: GateAuthorizer;
 
-  public constructor(sessionManager: SessionManager<string, ApprovalGateData>) {
+  public constructor(
+    sessionManager: SessionManager<string, ApprovalGateData>,
+    options: ApprovalGateBridgeOptions = {},
+  ) {
     this.sessionManager = sessionManager;
+    this.authorize = options.authorize ?? (() => false);
   }
 
   /**
    * Applies an approval gate decision atomically using SessionManager CAS,
    * optionally enforcing idempotency by `idempotencyKey` and recording scope/slippage metadata.
+   * Only an existing PENDING gate can be decided. The caller vouches for `userId`.
    */
   public async decideGateCas(
     sessionKey: string,
@@ -146,8 +171,20 @@ export class ApprovalGateBotBridge {
   ): Promise<GateDecisionResult> {
     const options = resolveCasOptions(steerOrOptions, extraOptions);
 
+    if (!(await this.sessionManager.exists(sessionKey))) {
+      return { applied: false, newVersion: 0, conflictReason: 'GATE_NOT_FOUND' };
+    }
+
     try {
       return await this.sessionManager.runInSession(sessionKey, async (session) => {
+        if (options.authorize && !(await options.authorize(userId, session.data))) {
+          throw new AbortSessionWriteError({
+            applied: false,
+            newVersion: expectedVersion,
+            conflictReason: 'FORBIDDEN',
+          });
+        }
+
         const cached = findCachedDecision(session.data, session.version, options.idempotencyKey);
         if (cached) {
           throw new AbortSessionWriteError(cached);
@@ -158,6 +195,14 @@ export class ApprovalGateBotBridge {
             applied: false,
             newVersion: session.version,
             conflictReason: 'VERSION_MISMATCH',
+          });
+        }
+
+        if (session.data.status !== 'PENDING') {
+          throw new AbortSessionWriteError({
+            applied: false,
+            newVersion: session.version,
+            conflictReason: 'ALREADY_DECIDED',
           });
         }
 
@@ -270,6 +315,7 @@ export class ApprovalGateBotBridge {
         scope: input.scope,
         symbol: input.symbol,
         maxSlippageBps: input.maxSlippageBps,
+        authorize: this.authorize,
       },
     );
 

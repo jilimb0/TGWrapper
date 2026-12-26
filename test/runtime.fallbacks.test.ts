@@ -135,7 +135,8 @@ describe('BotRuntime fallback behavior', () => {
       },
     );
 
-    await expect(runtime.start()).rejects.toThrow('boom');
+    runtime.onError(() => undefined);
+    await runtime.start();
 
     expect(increments).toEqual(
       expect.arrayContaining([

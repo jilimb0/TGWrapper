@@ -157,6 +157,7 @@ export function createPaymentMiddleware<
     onPreCheckout,
     onSuccessfulPayment,
     onSubscriptionUpdate,
+    paymentLedger,
   } = options;
 
   return async (ctx, next) => {
@@ -185,7 +186,15 @@ export function createPaymentMiddleware<
     // 2. Check for successful_payment in message
     const successfulPayment = ctx.successfulPayment as TelegramSuccessfulPayment | undefined;
     if (successfulPayment && onSuccessfulPayment) {
-      await onSuccessfulPayment(successfulPayment, ctx.fromId);
+      const chargeId = successfulPayment.telegram_payment_charge_id;
+      if (!paymentLedger || (await paymentLedger.claim(chargeId))) {
+        try {
+          await onSuccessfulPayment(successfulPayment, ctx.fromId);
+        } catch (error: unknown) {
+          await paymentLedger?.release(chargeId);
+          throw error;
+        }
+      }
     }
 
     // 3. Check for subscription update

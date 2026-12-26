@@ -22,6 +22,7 @@ Operator approvals for dangerous multi-agent operations can originate both from 
 - **MUST:** Verify webhook secret headers using crypto.timingSafeEqual on equal byte lengths
 - **MUST:** Pass expectedVersion in Telegram inline button callbacks (ag:<action>:<gateId>:<version>)
 - **MUST:** Perform deep recursive PII redaction and mask Telegram bot tokens as bot[REDACTED]
+- **MUST:** Decide only an existing gate that is `PENDING`; a decision is final. Mini App decisions need the `authorize` callback and are refused without it.
 - **MUST NOT:** Never execute approval callbacks if database/session CAS version has already advanced
 
 ## Considered Options & Rejected Alternatives

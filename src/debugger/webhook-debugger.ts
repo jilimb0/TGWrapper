@@ -16,6 +16,7 @@ export interface WebhookDebuggerOptions {
 }
 
 const DEFAULT_MAX_ENTRIES = 100;
+const SECRET_HEADER = /secret|token|authorization|cookie|api-?key/i;
 
 /**
  * Opt-in webhook debugger for development.
@@ -169,7 +170,7 @@ export class WebhookDebugger {
   </div>
   <div class="entry-detail">
     ${entry.headers ? `<pre>${this.renderHeaders(entry.headers)}</pre>` : ''}
-    ${hasSession ? `<pre>// Session state\n${JSON.stringify(entry.session, null, 2)}</pre>` : ''}
+    ${hasSession ? `<pre>// Session state\n${escapeHtml(JSON.stringify(entry.session, null, 2))}</pre>` : ''}
     <pre><code>${escapeHtml(formatted)}</code></pre>
   </div>
 </div>`;
@@ -178,9 +179,9 @@ export class WebhookDebugger {
   private renderHeaders(headers: Record<string, string | undefined>): string {
     const lines = Object.entries(headers)
       .filter(([, v]) => v !== undefined)
-      .map(([k, v]) => `${k}: ${v}`)
+      .map(([k, v]) => `${k}: ${SECRET_HEADER.test(k) ? '[REDACTED]' : v}`)
       .join('\n');
-    return `// Headers\n${lines}\n\n`;
+    return `// Headers\n${escapeHtml(lines)}\n\n`;
   }
 
   private detectUpdateType(update: Update): string {

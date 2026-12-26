@@ -51,7 +51,17 @@ export interface TelegramPreCheckoutQuery {
   order_info?: unknown;
 }
 
+/** Remembers credited payments. Use shared, durable storage and make `claim` atomic. */
+export interface PaymentLedger {
+  /** Resolves to true only for the first call with this charge id. */
+  claim(chargeId: string): Promise<boolean>;
+  /** Undoes `claim` after `onSuccessfulPayment` failed, so that a redelivery can try again. */
+  release(chargeId: string): Promise<void>;
+}
+
 export interface PaymentHandlerOptions {
+  /** Without it a redelivered update runs `onSuccessfulPayment` again. */
+  paymentLedger?: PaymentLedger | undefined;
   autoApprovePreCheckout?: boolean | undefined;
   onPreCheckout?:
     | ((query: TelegramPreCheckoutQuery) => Promise<boolean | { ok: boolean; errorMessage?: string | undefined }>)

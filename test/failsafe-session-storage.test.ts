@@ -86,4 +86,11 @@ describe('FailsafeSessionStorage', () => {
 
     expect(logger.warn).toHaveBeenCalledTimes(1);
   });
+
+  it('tells whether it is on the memory fallback', async () => {
+    const failsafe = new FailsafeSessionStorage({ primary: createFailingStorage() });
+    expect(failsafe.degraded).toBe(false);
+    await failsafe.get('k');
+    expect(failsafe.degraded).toBe(true);
+  });
 });

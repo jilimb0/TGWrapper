@@ -62,7 +62,8 @@ export class AwsLambdaHandler {
 
   private decodeBase64(value: string): string {
     if (typeof atob === 'function') {
-      return atob(value);
+      const bytes = Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
     }
 
     throw new Error('Base64 decoding is not available in this runtime.');

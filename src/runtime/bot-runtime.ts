@@ -119,11 +119,16 @@ export class BotRuntime implements RuntimeLifecycle {
       return;
     }
 
+    let started = false;
     try {
       await this.guards.concurrencyQueue.run(async () => {
+        started = true;
         await this.safeHandleUpdate(update, tenantKey, updateType, startedAt);
       });
     } catch (error: unknown) {
+      if (started) {
+        throw error;
+      }
       this.guards.metrics?.increment('runtime_dropped_queue_overflow', 1, { tenant: tenantKey });
       this.guards.logger?.log({
         level: 'error',
@@ -170,7 +175,13 @@ export class BotRuntime implements RuntimeLifecycle {
       for (const handler of this.errorHandlers) {
         await handler(error);
       }
-      throw error;
+      // One failed update must not stop the bot. An error handler that throws still does.
+      if (!this.guards.logger && !this.guards.hooks?.onError && this.errorHandlers.size === 0) {
+        console.error(
+          '[tgwrapper] update handler failed:',
+          error instanceof Error ? error.message : 'unknown',
+        );
+      }
     }
   }
 

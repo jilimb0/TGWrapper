@@ -139,4 +139,60 @@ describe('MongoDBSessionAdapter', () => {
       expect(result.current!.version).toBe(2);
     });
   });
+
+  describe('expiry', () => {
+    const withTtl = () =>
+      new MongoDBSessionAdapter<TestSession>({
+        db: createMockDb(mockColl),
+        tenantId: 't1',
+        botId: 'b1',
+        ttlSeconds: 60,
+      });
+
+    it('creates the TTL index when db is passed in', async () => {
+      await withTtl().get('k1');
+      expect(mockColl.createIndex).toHaveBeenCalledWith(
+        { ttl: 1 },
+        expect.objectContaining({ expireAfterSeconds: 0 }),
+      );
+    });
+
+    it('stores the expiry as a Date, the only type a TTL index acts on', async () => {
+      const ttlSession = withTtl();
+      await ttlSession.set('k1', { version: 1, value: 'a' });
+      await ttlSession.compareAndSet('k1', 0, { version: 1, value: 'a' });
+      await ttlSession.compareAndSet('k1', 1, { version: 2, value: 'b' });
+      expect(vi.mocked(mockColl.replaceOne).mock.calls[0]![1]).toMatchObject({
+        ttl: expect.any(Date),
+      });
+      expect(vi.mocked(mockColl.insertOne).mock.calls[0]![0]).toMatchObject({
+        ttl: expect.any(Date),
+      });
+      expect(vi.mocked(mockColl.findOneAndUpdate).mock.calls[0]![1]).toMatchObject({
+        $set: { ttl: expect.any(Date) },
+      });
+    });
+
+    it.each([
+      ['a Date', (ms: number) => new Date(ms)],
+      ['epoch seconds, as older versions stored it', (ms: number) => Math.floor(ms / 1000)],
+    ])('does not serve an expired session with %s', async (_name, toTtl) => {
+      const doc = (ms: number) => ({ value: { version: 2, value: 'x' }, ttl: toTtl(ms) });
+      vi.mocked(mockColl.findOne).mockResolvedValue(doc(Date.now() - 5_000) as never);
+      expect(await withTtl().get('k1')).toBeNull();
+      vi.mocked(mockColl.findOne).mockResolvedValue(doc(Date.now() + 60_000) as never);
+      expect(await withTtl().get('k1')).toEqual({ version: 2, value: 'x' });
+    });
+
+    it('removes an expired document before creating the session again', async () => {
+      await withTtl().compareAndSet('k1', 0, { version: 1, value: 'new' });
+      expect(mockColl.deleteOne).toHaveBeenCalledWith({
+        _id: 'session:t1:b1:k1',
+        $or: [{ ttl: { $lte: expect.any(Date) } }, { ttl: { $lte: expect.any(Number) } }],
+      });
+      expect(vi.mocked(mockColl.deleteOne).mock.invocationCallOrder[0]).toBeLessThan(
+        vi.mocked(mockColl.insertOne).mock.invocationCallOrder[0]!,
+      );
+    });
+  });
 });

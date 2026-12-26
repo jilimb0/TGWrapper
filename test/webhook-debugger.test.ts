@@ -98,4 +98,19 @@ describe('WebhookDebugger', () => {
       expect(entries[0]!.headers).toBeUndefined();
     });
   });
+
+  it('escapes session data and headers, and hides secret headers', () => {
+    const dbg = new WebhookDebugger({ enabled: true });
+    dbg.capture(
+      sampleUpdate,
+      { 'x-telegram-bot-api-secret-token': 'made-up-secret', 'x-test': '</pre><script>h</script>' },
+      { data: { name: '</pre><script>s</script>' } },
+    );
+    const page = dbg.renderPage();
+    expect(page).not.toContain('<script>h');
+    expect(page).not.toContain('<script>s');
+    expect(page).toContain('&lt;script&gt;s');
+    expect(page).not.toContain('made-up-secret');
+    expect(page).toContain('x-telegram-bot-api-secret-token: [REDACTED]');
+  });
 });

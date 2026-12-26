@@ -2,6 +2,7 @@ import type { ApiClientOptions, JsonObject, RetryOptions } from '../types/core.j
 import type { TelegramApiMethodPayloads } from '../types/telegram.payloads.generated.js';
 import type { TelegramApiMethodResults } from '../types/telegram.results.generated.js';
 import type { TelegramApiMethodName } from '../types/telegram.schema.generated.js';
+import { abortableDelay } from './abortable-delay.js';
 import { CircuitBreaker } from './circuit-breaker.js';
 import { CircuitOpenError, CoreError, TelegramApiError } from './errors.js';
 
@@ -9,8 +10,34 @@ const DEFAULT_RETRY: RetryOptions = {
   maxRetries: 3,
   baseDelayMs: 300,
   maxDelayMs: 5_000,
-  jitterRatio: 0.2,
+  jitterRatio: 0,
 };
+
+/** A longer flood wait is left to the caller: it would outlive a webhook request. */
+const MAX_RETRY_AFTER_MS = 30_000;
+
+const REQUEST_TIMEOUT_MS = 10_000;
+const UPLOAD_TIMEOUT_MS = 60_000;
+/** Slowest upload link that still finishes in time: 1 Mbit/s. */
+const MIN_UPLOAD_BYTES_PER_MS = 125;
+
+/** Fields where Telegram accepts a URL and downloads the file before it answers. */
+const FILE_FIELD =
+  /^(?:animation|audio|document|media|photo|sticker|thumbnail|video|video_note|voice)$/;
+
+/** Methods that can run twice with the same effect. Anything else is not repeated blindly. */
+const IDEMPOTENT_METHOD = /^(?:(?:get|set|delete|edit|answer)[A-Z]|sendChatAction$)/;
+
+/** Failures before the connection exists: Telegram cannot have seen the request. */
+const NOT_SENT_CODES = new Set([
+  'ECONNREFUSED',
+  'ENOTFOUND',
+  'EAI_AGAIN',
+  'UND_ERR_CONNECT_TIMEOUT',
+]);
+
+/** True for a client-side abort of a request that Telegram was allowed to hold open. */
+class RequestAbortedError extends CoreError {}
 
 export class ApiClient {
   private readonly token: string;
@@ -42,16 +69,29 @@ export class ApiClient {
   public async callApi<
     TMethod extends TelegramApiMethodName,
     TResponse = TelegramApiMethodResults[TMethod],
-  >(method: TMethod, payload: TelegramApiMethodPayloads[TMethod]): Promise<TResponse> {
-    return this.callApiUnsafe(method, payload as JsonObject);
+  >(
+    method: TMethod,
+    payload: TelegramApiMethodPayloads[TMethod],
+    options: { signal?: AbortSignal } = {},
+  ): Promise<TResponse> {
+    return this.callApiUnsafe(method, payload as JsonObject, options);
   }
 
   public async callApiUnsafe<TResponse = unknown>(
     method: string,
     payload: JsonObject,
+    options: { signal?: AbortSignal } = {},
   ): Promise<TResponse> {
+    const { signal } = options;
     const requestId = crypto.randomUUID();
     const started = Date.now();
+    let mayBeApplied = false;
+    // Built once: a stream can be read only once, and a retry must send the same bytes.
+    let body: Promise<string | FormData> | undefined;
+    const getBody = () => {
+      body ??= this.createBody(payload);
+      return body;
+    };
 
     for (let attempt = 1; attempt <= this.retry.maxRetries + 1; attempt += 1) {
       try {
@@ -62,7 +102,17 @@ export class ApiClient {
           payload,
         });
         this.circuitBreaker.beforeRequest(Date.now());
-        const response = await this.executeRequest<TResponse>(method, payload);
+        const response = await this.executeRequest<TResponse>(
+          method,
+          payload,
+          getBody,
+          signal,
+        ).catch((error: unknown) => {
+          if (mayBeApplied && isAlreadyApplied(method, payload, error)) {
+            return true as TResponse;
+          }
+          throw error;
+        });
         const durationMs = Date.now() - started;
         this.circuitBreaker.onSuccess();
         await this.onApiResult?.({
@@ -89,12 +139,22 @@ export class ApiClient {
       } catch (error: unknown) {
         if (error instanceof CircuitOpenError) {
           this.metrics?.increment('circuit_breaker_open_count', 1, { method });
+        } else if (error instanceof RequestAbortedError) {
+          this.circuitBreaker.onAborted();
+          if (signal?.aborted) {
+            // The caller cancelled the request: not an error to report.
+            throw error;
+          }
         } else {
           this.circuitBreaker.onFailure(Date.now());
         }
 
-        const retryDelay = this.resolveRetryDelay(error, attempt);
-        const shouldRetry = retryDelay !== null && attempt <= this.retry.maxRetries;
+        mayBeApplied ||=
+          isServerError(error) ||
+          (error instanceof CoreError && error.details?.outcome === 'unknown');
+        const retryDelay = this.resolveRetryDelay(method, error, attempt);
+        const shouldRetry =
+          retryDelay !== null && attempt <= this.retry.maxRetries && !signal?.aborted;
         await this.onApiError?.({
           requestId,
           method,
@@ -127,48 +187,84 @@ export class ApiClient {
           throw error;
         }
 
-        await this.delay(retryDelay);
+        await abortableDelay(retryDelay, signal);
+        if (signal?.aborted) {
+          throw error;
+        }
       }
     }
 
     throw new CoreError('NETWORK_ERROR', 'Unexpected retry loop state', false);
   }
 
-  private async executeRequest<TResponse>(method: string, payload: JsonObject): Promise<TResponse> {
+  private async executeRequest<TResponse>(
+    method: string,
+    payload: JsonObject,
+    getBody: () => Promise<string | FormData>,
+    callerSignal?: AbortSignal,
+  ): Promise<TResponse> {
     if (this.mockResponder) {
       return this.mockResponder(method, payload) as Promise<TResponse>;
     }
 
+    const longPollMs = resolveLongPollMs(method, payload);
+    let timeoutSignal: AbortSignal | undefined;
+    const toNetworkError = (error: unknown, retryable: boolean): CoreError => {
+      const rawMessage = error instanceof Error ? error.message : 'Unknown network error';
+      const safeMessage = this.token ? rawMessage.replaceAll(this.token, '[REDACTED]') : rawMessage;
+      if (callerSignal?.aborted) {
+        return new RequestAbortedError('NETWORK_ERROR', safeMessage, false);
+      }
+      if (longPollMs > 0 && timeoutSignal?.aborted) {
+        return new RequestAbortedError('NETWORK_ERROR', safeMessage, true);
+      }
+      const sent = timeoutSignal !== undefined && !wasNotSent(error);
+      return new CoreError(
+        'NETWORK_ERROR',
+        safeMessage,
+        retryable,
+        sent ? { outcome: 'unknown' } : undefined,
+      );
+    };
+
     let response: Response;
     try {
-      const hasBinary = this.containsBinaryPayload(payload);
-      const body = hasBinary ? await this.toFormData(payload) : JSON.stringify(payload);
+      const body = await getBody();
       const requestInit: RequestInit = {
         method: 'POST',
         body,
       };
-      if (!hasBinary) {
+      if (typeof body === 'string') {
         requestInit.headers = {
           'content-type': 'application/json',
         };
       }
+      timeoutSignal = AbortSignal.timeout(
+        typeof body === 'string'
+          ? longPollMs + (hasFileUrl(payload) ? UPLOAD_TIMEOUT_MS : REQUEST_TIMEOUT_MS)
+          : resolveUploadTimeoutMs(body),
+      );
       response = await this.fetchImpl(`${this.baseUrl}/bot${this.token}/${method}`, {
-        signal: AbortSignal.timeout(10_000),
+        signal: callerSignal ? AbortSignal.any([callerSignal, timeoutSignal]) : timeoutSignal,
         ...requestInit,
       });
     } catch (error: unknown) {
-      const rawMessage = error instanceof Error ? error.message : 'Unknown network error';
-      const safeMessage = this.token ? rawMessage.replaceAll(this.token, '[REDACTED]') : rawMessage;
-      throw new CoreError('NETWORK_ERROR', safeMessage, true);
+      throw toNetworkError(error, IDEMPOTENT_METHOD.test(method) || wasNotSent(error));
     }
 
-    const body = (await response.json()) as {
+    let body: {
       ok: boolean;
       result?: TResponse;
       error_code?: number;
       description?: string;
       parameters?: JsonObject;
     };
+    try {
+      body = (await response.json()) as typeof body;
+    } catch (error: unknown) {
+      // Telegram may already have applied the call: repeat it only where that is harmless.
+      throw toNetworkError(error, IDEMPOTENT_METHOD.test(method));
+    }
 
     if (!body.ok) {
       throw new TelegramApiError(
@@ -185,35 +281,24 @@ export class ApiClient {
     return body.result as TResponse;
   }
 
-  private isRetryable(error: unknown): boolean {
-    if (error instanceof CoreError) {
-      return error.retryable;
-    }
-    return false;
-  }
-
-  private resolveRetryDelay(error: unknown, attempt: number): number | null {
+  private resolveRetryDelay(method: string, error: unknown, attempt: number): number | null {
     if (error instanceof TelegramApiError && error.errorCode === 429) {
       const retryAfter = error.parameters?.retry_after;
       if (typeof retryAfter === 'number') {
-        return retryAfter * 1000;
+        const waitMs = retryAfter * 1000;
+        return waitMs <= (this.retry.maxRetryAfterMs ?? MAX_RETRY_AFTER_MS) ? waitMs : null;
       }
     }
 
-    if (this.isRetryable(error)) {
+    if (
+      (error instanceof CoreError && error.retryable) ||
+      (isServerError(error) && IDEMPOTENT_METHOD.test(method))
+    ) {
       const exponential = this.retry.baseDelayMs * 2 ** (attempt - 1);
-      const bounded = Math.min(exponential, this.retry.maxDelayMs);
-      const jitterFactor = 1 + (Math.random() * 2 - 1) * this.retry.jitterRatio;
-      return Math.max(0, Math.floor(bounded * jitterFactor));
+      return Math.floor(Math.random() * Math.min(exponential, this.retry.maxDelayMs));
     }
 
     return null;
-  }
-
-  private async delay(ms: number): Promise<void> {
-    await new Promise((resolve) => {
-      setTimeout(resolve, ms);
-    });
   }
 
   public async sendDocument(
@@ -299,6 +384,12 @@ export class ApiClient {
     return false;
   }
 
+  private async createBody(payload: JsonObject): Promise<string | FormData> {
+    return this.containsBinaryPayload(payload)
+      ? this.toFormData(payload)
+      : JSON.stringify(payload);
+  }
+
   private async toFormData(payload: JsonObject): Promise<FormData> {
     const form = new FormData();
     for (const [key, value] of Object.entries(payload)) {
@@ -322,6 +413,53 @@ export class ApiClient {
     }
     form.append(key, String(value));
   }
+}
+
+/** How long Telegram may legitimately hold the request open before it answers. */
+function resolveLongPollMs(method: string, payload: JsonObject): number {
+  const seconds = method === 'getUpdates' ? payload.timeout : undefined;
+  return typeof seconds === 'number' && Number.isFinite(seconds) && seconds > 0
+    ? Math.ceil(seconds * 1000)
+    : 0;
+}
+
+function hasFileUrl(payload: object): boolean {
+  return Object.entries(payload).some(([key, value]: [string, unknown]) =>
+    typeof value === 'string'
+      ? FILE_FIELD.test(key) && /^https?:/i.test(value)
+      : typeof value === 'object' && value !== null && hasFileUrl(value),
+  );
+}
+
+/** Telegram, or a proxy in front of it, failed after it had received the request. */
+function isServerError(error: unknown): boolean {
+  return error instanceof TelegramApiError && error.errorCode >= 500;
+}
+
+function resolveUploadTimeoutMs(form: FormData): number {
+  let bytes = 0;
+  for (const value of form.values()) {
+    bytes += typeof value === 'string' ? 0 : value.size;
+  }
+  return UPLOAD_TIMEOUT_MS + Math.ceil(bytes / MIN_UPLOAD_BYTES_PER_MS);
+}
+
+/** Only for calls whose documented result is `true`; a chat edit returns a Message we do not have. */
+function isAlreadyApplied(method: string, payload: JsonObject, error: unknown): boolean {
+  if (!(error instanceof TelegramApiError) || error.errorCode !== 400) {
+    return false;
+  }
+  return method === 'deleteMessage'
+    ? /message to delete not found/i.test(error.description)
+    : /^edit/.test(method) &&
+        Boolean(payload.inline_message_id) &&
+        /message is not modified/i.test(error.description);
+}
+
+function wasNotSent(error: unknown): boolean {
+  const cause = error instanceof Error ? error.cause : undefined;
+  const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : undefined;
+  return typeof code === 'string' && NOT_SENT_CODES.has(code);
 }
 
 export type BinaryInput =

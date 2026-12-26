@@ -166,10 +166,6 @@ export function createBotClient(options: CreateBotClientOptions): BotClient {
     },
   );
 
-  runtime.onError(async (error) => {
-    await emit('error', error);
-  });
-
   return {
     start: async () => {
       await runtime.start();
@@ -180,6 +176,9 @@ export function createBotClient(options: CreateBotClientOptions): BotClient {
     isRunning: () => runtime.isRunning(),
     onError: (handler) => runtime.onError(handler),
     on: (event, handler) => {
+      if (event === 'error') {
+        return runtime.onError(handler as BotEventHandler<'error'>);
+      }
       (handlers[event] as Set<BotEventHandler<typeof event>>).add(
         handler as BotEventHandler<typeof event>,
       );

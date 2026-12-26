@@ -37,9 +37,9 @@
     "start": "tsx src/bot.ts"
   },
   "dependencies": {
-    "@tgwrapper/core": "workspace:^",
-    "@tgwrapper/adapter-redis": "workspace:^",
-    "@tgwrapper/observability": "workspace:^",
+    "@tgwrapper/core": "^0.22.0",
+    "@tgwrapper/adapter-redis": "^0.9.1",
+    "@tgwrapper/observability": "^0.10.2",
     "ioredis": "^6.0.0"
   },
   "devDependencies": {

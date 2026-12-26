@@ -1,5 +1,11 @@
 # @tgwrapper/create
 
+## 0.1.7
+
+### Patch Changes
+
+- 21dd619: New projects now get the dependency versions of the installed starter package. Before, the versions were written into the scaffolder by hand and had fallen back to `@tgwrapper/core` 0.16.
+
 ## 0.1.6
 
 ### Patch Changes

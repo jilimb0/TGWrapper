@@ -1,5 +1,12 @@
 # @tgwrapper/starter-migration
 
+## 0.2.10
+
+### Patch Changes
+
+- Updated dependencies [b743f49]
+  - @tgwrapper/core@0.23.0
+
 ## 0.2.9
 
 ### Patch Changes

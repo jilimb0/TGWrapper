@@ -1,5 +1,12 @@
 # @tgwrapper/observability
 
+## 0.10.2
+
+### Patch Changes
+
+- 40273c1: DynamoDB: creating a session no longer fails with a `ValidationException`. MongoDB: `ttlSeconds` now works, because the expiry is stored as a date and the TTL index is also created when `db` is passed in. Both adapters no longer serve expired sessions that the database has not deleted yet. Observability: log redaction covers strings in arrays, bot tokens without the `bot` prefix, and data nested deeper than 8 levels.
+- 440a12e: `EcsJsonLogger` now redacts secrets and personal data in `data`, like `ConfigurableLogger` already did. Redaction also covers cookies, CVV and one-time codes, and no longer hides dates, UUIDs, token counts and values under id keys such as `chatId`. `message` is masked as user text, so runtime and API error events now also carry the error text in `error`.
+
 ## 0.10.1
 
 ### Patch Changes

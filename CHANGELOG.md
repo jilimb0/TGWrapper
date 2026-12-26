@@ -1,5 +1,36 @@
 # @tgwrapper/core
 
+## 1.0.0
+
+### Major Changes
+
+- 40273c1: v1.0.0 release readiness: stabilizes Bot API 10.x/10.4, TMA & Stars payments, CAS approval gates, zero-dependency `@tgwrapper/emulator`, Node built-in `node:sqlite` session adapter (`@tgwrapper/adapter-sqlite`), and `@tgwrapper/markdown` formatter.
+
+### Minor Changes
+
+- 40273c1: **Behaviour changes**
+  
+  - `BotRuntime.start()` and `BotClient.start()` no longer reject when an update handler throws: the error goes to the logger, the `onError` hook and the `onError` handlers, and the next update is processed. With none of them set it is printed with `console.error`. An `onError` handler that throws still stops the runtime.
+  - A 429 whose `retry_after` is over 30 s rejects at once instead of blocking the caller. Raise the limit with `retry.maxRetryAfterMs`.
+  - Retries use full jitter; `retry.jitterRatio` is ignored. 5xx and unreadable answers are now retried for idempotent methods.
+  - `NodeHttpHandler` checks the secret before it reads the body, and answers 413 over 1 MiB (`maxBodyBytes`).
+  - `ApprovalGateBotBridge` decides only an existing `PENDING` gate, and refuses Mini App decisions unless an `authorize` callback allows them.
+  - `TmaSessionBridge.updateSession` uses compare-and-set and may call the updater more than once.
+  
+  **Fixes and additions**
+  
+  - A retry of a streamed upload sends the whole file again instead of an empty one, and files sent by URL get 60 s.
+  - `NodeHttpHandler` and `AwsLambdaHandler` no longer garble non-ASCII text.
+  - `WebhookDebugger` escapes session data and headers and hides secret headers.
+  - `createPaymentMiddleware` accepts a `paymentLedger` that keeps a redelivered payment from being credited twice.
+  - `FailsafeSessionStorage.degraded` tells whether the in-memory fallback is in use.
+
+### Patch Changes
+
+- 440a12e: `EcsJsonLogger` now redacts secrets and personal data in `data`, like `ConfigurableLogger` already did. Redaction also covers cookies, CVV and one-time codes, and no longer hides dates, UUIDs, token counts and values under id keys such as `chatId`. `message` is masked as user text, so runtime and API error events now also carry the error text in `error`.
+- 40273c1: Fix idle long polling: `getUpdates` now gets its own long-poll timeout plus a 10 s margin instead of the flat 10 s request timeout, aborted long polls no longer count as circuit-breaker failures, `PollingSource` backs off and continues after transient errors instead of rejecting, and `stop()` (or the polling `signal`) ends an in-flight poll at once. `callApi` and `callApiUnsafe` accept an optional `{ signal }`.
+- 40273c1: File uploads get a timeout that grows with their size instead of the flat 10 s, and non-idempotent calls such as `sendMessage` or `sendDocument` are no longer retried after a timeout or a lost connection, because Telegram may already have applied them. They reject with a `NETWORK_ERROR` whose `retryable` is `false`. Retries after a 429, an open circuit breaker or a failed connection attempt are unchanged. When such a retry of `deleteMessage` or of an inline-message edit finds that the first try was applied, it resolves to `true` instead of rejecting.
+
 ## 0.21.1
 
 ### Patch Changes

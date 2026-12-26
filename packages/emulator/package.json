@@ -1,6 +1,6 @@
 {
   "name": "@tgwrapper/emulator",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Zero-dependency in-memory Telegram Bot API emulator and fetch adapter for TGWrapper tests",
   "license": "Apache-2.0",
   "type": "module",

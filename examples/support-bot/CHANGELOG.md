@@ -1,5 +1,18 @@
 # @tgwrapper/starter-support-bot
 
+## 0.2.9
+
+### Patch Changes
+
+- Updated dependencies [40273c1]
+- Updated dependencies [40273c1]
+- Updated dependencies [440a12e]
+- Updated dependencies [40273c1]
+- Updated dependencies [40273c1]
+- Updated dependencies [40273c1]
+  - @tgwrapper/core@1.0.0
+  - @tgwrapper/observability@0.10.2
+
 ## 0.2.8
 
 ### Patch Changes

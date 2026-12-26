@@ -29,6 +29,7 @@ export function createRuntimeHooks(logger?: Logger, metrics?: MetricsCollector):
         data: {
           update_type: updateType,
           tenant: tenantKey,
+          error: error instanceof Error ? error.message : 'unknown',
           message: error instanceof Error ? error.message : 'unknown',
         },
       });

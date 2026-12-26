@@ -1,4 +1,5 @@
 import type { JsonObject, LogEvent, Logger } from '../types/core.js';
+import { redactSensitiveData } from './redact.js';
 
 export interface EcsContext {
   serviceName: string;
@@ -41,7 +42,7 @@ export class EcsJsonLogger implements Logger {
     }
 
     const out: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(data)) {
+    for (const [key, value] of Object.entries(redactSensitiveData(data))) {
       out[`labels.${key}`] = value;
     }
     return out;

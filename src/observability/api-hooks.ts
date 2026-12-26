@@ -23,6 +23,7 @@ export function createApiHooks(
         data: {
           method,
           retrying,
+          error: error instanceof Error ? error.message : 'unknown',
           message: error instanceof Error ? error.message : 'unknown',
         },
       });

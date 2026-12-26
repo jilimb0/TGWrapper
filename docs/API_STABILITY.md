@@ -49,7 +49,7 @@ The following exports from `@tgwrapper/core` are considered **stable** and will 
 ### Sub-path Exports
 
 - `@tgwrapper/core/tma` — Telegram Mini Apps `initData` HMAC-SHA256 verification & HTMLBubbles runtime
-- `@tgwrapper/core/payments` — Telegram Stars, gifts, pre-checkout verification, and TON wallet helpers
+- `@tgwrapper/core/payments` — Telegram Stars, gifts, pre-checkout verification, TON wallet helpers, and TON Connect `signData` signature verification (`verifyTonWalletSignData`)
 
 ### Error Classes
 

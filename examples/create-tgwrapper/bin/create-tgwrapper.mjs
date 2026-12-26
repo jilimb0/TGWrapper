@@ -18,23 +18,11 @@ const templates = {
     packageName: "@tgwrapper/starter-standard-bot",
     source: "standard-bot",
     scripts: { build: "tsc", start: "tsx src/bot.ts" },
-    dependencies: {
-      "@tgwrapper/core": "^0.21.1",
-      "@tgwrapper/adapter-redis": "^0.9.0",
-      "@tgwrapper/observability": "^0.10.0",
-      ioredis: "^5.4.1",
-    },
   },
   support: {
     packageName: "@tgwrapper/starter-support-bot",
     source: "support-bot",
     scripts: { build: "tsc", start: "tsx src/bot.ts" },
-    dependencies: {
-      "@tgwrapper/core": "^0.21.1",
-      "@tgwrapper/adapter-redis": "^0.9.0",
-      "@tgwrapper/observability": "^0.10.0",
-      ioredis: "^5.4.1",
-    },
   },
   migration: {
     packageName: "@tgwrapper/starter-migration",
@@ -43,13 +31,6 @@ const templates = {
       build: "tsc",
       "start:before": "tsx src/bot-before.ts",
       "start:after": "tsx src/bot-after.ts",
-    },
-    dependencies: {
-      "@tgwrapper/core": "^0.21.1",
-      "@tgwrapper/adapter-redis": "^0.9.0",
-      "@tgwrapper/observability": "^0.10.0",
-      ioredis: "^5.4.1",
-      telegraf: "^4.16.3",
     },
   },
 }
@@ -76,6 +57,7 @@ try {
   }
 
   const templateRoot = findTemplateRoot(template)
+  const templatePackage = readJson(join(templateRoot, "package.json"))
   mkdirSync(targetDir, { recursive: true })
 
   cpSync(join(templateRoot, "src"), join(targetDir, "src"), { recursive: true })
@@ -96,12 +78,9 @@ try {
     engines: { node: ">=24.0" },
     type: "module",
     scripts: template.scripts,
-    dependencies: template.dependencies,
-    devDependencies: {
-      "@types/node": "^20.11.0",
-      typescript: "^5.3.3",
-      tsx: "^4.7.0",
-    },
+    // Taken from the starter, so a new project gets the versions it was built with.
+    dependencies: resolveWorkspaceRanges(templatePackage.dependencies),
+    devDependencies: resolveWorkspaceRanges(templatePackage.devDependencies),
   }
   writeFileSync(
     join(targetDir, "package.json"),
@@ -154,6 +133,39 @@ function findTemplateRoot(template) {
   }
 
   fail(`Cannot find installed template package ${template.packageName}.`)
+}
+
+// Published starters have real ranges. In the monorepo they may be "workspace:^".
+function resolveWorkspaceRanges(dependencies = {}) {
+  return Object.fromEntries(
+    Object.entries(dependencies).map(([name, range]) => [
+      name,
+      range.startsWith("workspace:") ? `^${workspaceVersion(name)}` : range,
+    ]),
+  )
+}
+
+function workspaceVersion(name) {
+  const repoRoot = resolve(
+    dirname(fileURLToPath(import.meta.url)),
+    "..",
+    "..",
+    "..",
+  )
+  const candidates = [
+    join(repoRoot, "package.json"),
+    join(repoRoot, "packages", name.split("/")[1] ?? name, "package.json"),
+  ]
+  for (const candidate of candidates) {
+    if (!existsSync(candidate)) continue
+    const pkg = readJson(candidate)
+    if (pkg.name === name) return pkg.version
+  }
+  fail(`Cannot resolve the version of ${name}.`)
+}
+
+function readJson(file) {
+  return JSON.parse(readFileSync(file, "utf8"))
 }
 
 function copyIfExists(from, to) {

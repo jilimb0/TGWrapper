@@ -143,11 +143,9 @@ function checkScaffolderTemplates() {
     }
   }
 
-  if (!skipVersionChecks) {
-    for (const [name, version] of Object.entries(expectedLibVersions)) {
-      if (!source.includes(`'${name}': '${version}'`) && !source.includes(`\"${name}\": \"${version}\"`)) {
-        errors.push(`missing published dependency version ${name}@${version} in ${file}`);
-      }
+  for (const name of Object.keys(expectedLibVersions)) {
+    if (source.includes(name)) {
+      errors.push(`${name} is named in ${file}; dependency versions must come from the starter package.json`);
     }
   }
 
@@ -156,7 +154,7 @@ function checkScaffolderTemplates() {
     console.error(`\ncreate-tgwrapper templates are out of sync:`);
     for (const error of errors) console.error(`- ${error}`);
   } else {
-    console.log('✓ create-tgwrapper templates reference published starter packages and dependency versions');
+    console.log('✓ create-tgwrapper templates reference published starter packages');
   }
 }
 

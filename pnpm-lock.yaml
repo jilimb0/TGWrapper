@@ -54,8 +54,8 @@ importers:
         specifier: ^0.9.1
         version: 0.9.1
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
       '@tgwrapper/observability':
         specifier: ^0.10.2
         version: 0.10.2
@@ -73,14 +73,14 @@ importers:
   examples/aws-lambda:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
 
   examples/cloudflare-worker:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
     devDependencies:
       wrangler:
         specifier: ^4.75.0
@@ -89,14 +89,14 @@ importers:
   examples/create-tgwrapper:
     dependencies:
       '@tgwrapper/starter-migration':
-        specifier: ^0.2.9
-        version: 0.2.9
+        specifier: ^0.2.10
+        version: 0.2.10
       '@tgwrapper/starter-standard-bot':
-        specifier: ^0.2.9
-        version: 0.2.9
+        specifier: ^0.2.10
+        version: 0.2.10
       '@tgwrapper/starter-support-bot':
-        specifier: ^0.2.9
-        version: 0.2.9
+        specifier: ^0.2.10
+        version: 0.2.10
 
   examples/migration-starter:
     dependencies:
@@ -104,8 +104,8 @@ importers:
         specifier: ^0.9.1
         version: 0.9.1
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
       '@tgwrapper/observability':
         specifier: ^0.10.2
         version: 0.10.2
@@ -132,8 +132,8 @@ importers:
         specifier: ^0.9.1
         version: 0.9.1
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
       '@tgwrapper/observability':
         specifier: ^0.10.2
         version: 0.10.2
@@ -154,8 +154,8 @@ importers:
         specifier: ^0.9.1
         version: 0.9.1
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
       '@tgwrapper/observability':
         specifier: ^0.10.2
         version: 0.10.2
@@ -173,8 +173,8 @@ importers:
   examples/node-http:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -183,8 +183,8 @@ importers:
   examples/polling-starter:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -196,8 +196,8 @@ importers:
   examples/serverless-webhook-starter:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -212,8 +212,8 @@ importers:
         specifier: ^0.9.1
         version: 0.9.1
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
       '@tgwrapper/observability':
         specifier: ^0.10.2
         version: 0.10.2
@@ -237,8 +237,8 @@ importers:
         specifier: ^0.9.1
         version: 0.9.1
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
       '@tgwrapper/observability':
         specifier: ^0.10.2
         version: 0.10.2
@@ -259,8 +259,8 @@ importers:
   examples/template-bot:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -272,8 +272,8 @@ importers:
         specifier: ^2.1.5
         version: 2.1.13(hono@5.0.3)
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: ^0.23.0
+        version: 0.23.0
       hono:
         specifier: ^5.0.3
         version: 5.0.3
@@ -1184,24 +1184,24 @@ packages:
     resolution: {integrity: sha512-1HwkjVZytwrb5nRTXUL/D5hE2+ICUcVmd5UekJRGAMzg1YkQWbcj5Iog7jlgQMk8lbBPI5EXVI2OYscx9r/b3Q==}
     engines: {node: '>=24.0'}
 
-  '@tgwrapper/core@0.22.0':
-    resolution: {integrity: sha512-D4R3wyc+io4fZ8zjx9MTH1dx4PK5o0jf54NRJqao2nmZYWD/lMHa+NmAn6vxVggRBYMLczxIN5VwJBNt5y+14w==}
+  '@tgwrapper/core@0.23.0':
+    resolution: {integrity: sha512-b5xLWsjztWPXqhJj6l4IhS2T+7fMuZQtT5d/EYlSqghWJ+Ay5dbIVbd4bZNHWc1QmnsOZWGMhMdL3PR/OEDcJA==}
     engines: {node: '>=24.0'}
 
   '@tgwrapper/observability@0.10.2':
     resolution: {integrity: sha512-4FVw5ixg4Zxsy70ax6q61UUgRKSFNMmjWMH2O2UDBHMDvssWR6PCOAmKQan14pmvgNrWGy30XDmkmAyDvcLKtw==}
     engines: {node: '>=24.0'}
 
-  '@tgwrapper/starter-migration@0.2.9':
-    resolution: {integrity: sha512-AK+VjJ5/HbmjxSHcoDINWkwwz7XQuuFehzwrEpY0InUQSb0g2lAXRcOx/zZHZCFk12xG12eONmBfL6LXi26Urg==}
+  '@tgwrapper/starter-migration@0.2.10':
+    resolution: {integrity: sha512-xXrq+eP1gLRNNh/72oAXrzEcc59akHgOeqvobfno/lIGv+GYSP5j9yx6QLDdb5uqGU3GylPOEoU3nPhanhbNvg==}
     engines: {node: '>=24.0'}
 
-  '@tgwrapper/starter-standard-bot@0.2.9':
-    resolution: {integrity: sha512-buZPLE4OX34oqw2w1eV/QAXDwi14m5VNw9Y5cW9jmGbowdnLN9jVl1MriMN+8hkPdKfxBv3brcxpzmb1L6+VLw==}
+  '@tgwrapper/starter-standard-bot@0.2.10':
+    resolution: {integrity: sha512-5EvhE8bU5GWG4GSVSzJqTTo81iyCtANtb5lR/MQ/nfYIHkMbQA3de/txjxtcsTXGIWTrtZQZ9jxzIF3hm6kttg==}
     engines: {node: '>=24.0'}
 
-  '@tgwrapper/starter-support-bot@0.2.9':
-    resolution: {integrity: sha512-u0AwpeF1BBANAcEGg0+j3u4i3yUqfubHfooZzR5iXlkEn3bGKzPeZ3rA8x9EquXrl907Fn7toyHwaeqSj0Gakg==}
+  '@tgwrapper/starter-support-bot@0.2.10':
+    resolution: {integrity: sha512-5nAjdePncp/qamMMotxEWHffzDEp/nLlBODqj9s/wUSrA7cZ+b92TBnhg4E5IR5NntOG5e/kE96Sv/xec+2ezQ==}
     engines: {node: '>=24.0'}
 
   '@types/chai@5.2.3':
@@ -2903,14 +2903,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@tgwrapper/core@0.22.0': {}
+  '@tgwrapper/core@0.23.0': {}
 
   '@tgwrapper/observability@0.10.2': {}
 
-  '@tgwrapper/starter-migration@0.2.9':
+  '@tgwrapper/starter-migration@0.2.10':
     dependencies:
       '@tgwrapper/adapter-redis': 0.9.1
-      '@tgwrapper/core': 0.22.0
+      '@tgwrapper/core': 0.23.0
       '@tgwrapper/observability': 0.10.2
       ioredis: 6.2.0
       telegraf: 4.16.3
@@ -2918,19 +2918,19 @@ snapshots:
       - encoding
       - supports-color
 
-  '@tgwrapper/starter-standard-bot@0.2.9':
+  '@tgwrapper/starter-standard-bot@0.2.10':
     dependencies:
       '@tgwrapper/adapter-redis': 0.9.1
-      '@tgwrapper/core': 0.22.0
+      '@tgwrapper/core': 0.23.0
       '@tgwrapper/observability': 0.10.2
       ioredis: 6.2.0
     transitivePeerDependencies:
       - supports-color
 
-  '@tgwrapper/starter-support-bot@0.2.9':
+  '@tgwrapper/starter-support-bot@0.2.10':
     dependencies:
       '@tgwrapper/adapter-redis': 0.9.1
-      '@tgwrapper/core': 0.22.0
+      '@tgwrapper/core': 0.23.0
       '@tgwrapper/observability': 0.10.2
       ioredis: 6.2.0
     transitivePeerDependencies:

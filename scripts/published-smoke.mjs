@@ -5,6 +5,8 @@ import { spawn } from 'node:child_process';
 import { getLatestNpmVersion } from './shared-release-versions.mjs';
 
 const rootDir = process.cwd();
+// npm can take several minutes to serve a version that was just published.
+const INSTALL_ATTEMPTS = 24;
 
 async function main() {
   const strictMode = process.env.PUBLISHED_SMOKE_STRICT === 'true';
@@ -36,7 +38,7 @@ async function main() {
     tempPackageJson.type = 'module';
     await writeFile(tempPackageJsonPath, JSON.stringify(tempPackageJson, null, 2));
     let installSuccess = false;
-    for (let attempt = 1; attempt <= 6; attempt++) {
+    for (let attempt = 1; attempt <= INSTALL_ATTEMPTS; attempt++) {
       try {
         await run(
           'npm',
@@ -56,9 +58,9 @@ async function main() {
         installSuccess = true;
         break;
       } catch (error) {
-        if (attempt === 6) throw error;
+        if (attempt === INSTALL_ATTEMPTS) throw error;
         console.warn(
-          `npm install attempt ${attempt}/6 failed (likely CDN propagation delay). Retrying in 15s...`
+          `npm install attempt ${attempt}/${INSTALL_ATTEMPTS} failed (likely CDN propagation delay). Retrying in 15s...`
         );
         await new Promise((resolve) => setTimeout(resolve, 15_000));
       }

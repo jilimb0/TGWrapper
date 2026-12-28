@@ -51,14 +51,14 @@ importers:
   examples/ai-bot-starter:
     dependencies:
       '@tgwrapper/adapter-redis':
-        specifier: ^0.9.1
-        version: 0.9.1
+        specifier: workspace:^
+        version: link:../../packages/adapter-redis
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
       '@tgwrapper/observability':
-        specifier: ^0.10.2
-        version: 0.10.2
+        specifier: workspace:^
+        version: link:../../packages/observability
       ioredis:
         specifier: ^6.0.0
         version: 6.2.0
@@ -73,14 +73,14 @@ importers:
   examples/aws-lambda:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
 
   examples/cloudflare-worker:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
     devDependencies:
       wrangler:
         specifier: ^4.75.0
@@ -89,26 +89,26 @@ importers:
   examples/create-tgwrapper:
     dependencies:
       '@tgwrapper/starter-migration':
-        specifier: ^0.2.9
-        version: 0.2.9
+        specifier: workspace:^
+        version: link:../migration-starter
       '@tgwrapper/starter-standard-bot':
-        specifier: ^0.2.9
-        version: 0.2.9
+        specifier: workspace:^
+        version: link:../standard-bot
       '@tgwrapper/starter-support-bot':
-        specifier: ^0.2.9
-        version: 0.2.9
+        specifier: workspace:^
+        version: link:../support-bot
 
   examples/migration-starter:
     dependencies:
       '@tgwrapper/adapter-redis':
-        specifier: ^0.9.1
-        version: 0.9.1
+        specifier: workspace:^
+        version: link:../../packages/adapter-redis
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
       '@tgwrapper/observability':
-        specifier: ^0.10.2
-        version: 0.10.2
+        specifier: workspace:^
+        version: link:../../packages/observability
       ioredis:
         specifier: ^6.0.0
         version: 6.2.0
@@ -129,14 +129,14 @@ importers:
   examples/moderation-bot:
     dependencies:
       '@tgwrapper/adapter-redis':
-        specifier: ^0.9.1
-        version: 0.9.1
+        specifier: workspace:^
+        version: link:../../packages/adapter-redis
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
       '@tgwrapper/observability':
-        specifier: ^0.10.2
-        version: 0.10.2
+        specifier: workspace:^
+        version: link:../../packages/observability
       ioredis:
         specifier: ^6.0.0
         version: 6.2.0
@@ -151,14 +151,14 @@ importers:
   examples/multi-instance-redis-starter:
     dependencies:
       '@tgwrapper/adapter-redis':
-        specifier: ^0.9.1
-        version: 0.9.1
+        specifier: workspace:^
+        version: link:../../packages/adapter-redis
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
       '@tgwrapper/observability':
-        specifier: ^0.10.2
-        version: 0.10.2
+        specifier: workspace:^
+        version: link:../../packages/observability
       ioredis:
         specifier: ^6.0.0
         version: 6.2.0
@@ -173,8 +173,8 @@ importers:
   examples/node-http:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -183,8 +183,8 @@ importers:
   examples/polling-starter:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -196,8 +196,8 @@ importers:
   examples/serverless-webhook-starter:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -209,14 +209,14 @@ importers:
   examples/standard-bot:
     dependencies:
       '@tgwrapper/adapter-redis':
-        specifier: ^0.9.1
-        version: 0.9.1
+        specifier: workspace:^
+        version: link:../../packages/adapter-redis
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
       '@tgwrapper/observability':
-        specifier: ^0.10.2
-        version: 0.10.2
+        specifier: workspace:^
+        version: link:../../packages/observability
       ioredis:
         specifier: ^6.0.0
         version: 6.2.0
@@ -234,14 +234,14 @@ importers:
   examples/support-bot:
     dependencies:
       '@tgwrapper/adapter-redis':
-        specifier: ^0.9.1
-        version: 0.9.1
+        specifier: workspace:^
+        version: link:../../packages/adapter-redis
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
       '@tgwrapper/observability':
-        specifier: ^0.10.2
-        version: 0.10.2
+        specifier: workspace:^
+        version: link:../../packages/observability
       ioredis:
         specifier: ^6.0.0
         version: 6.2.0
@@ -259,8 +259,8 @@ importers:
   examples/template-bot:
     dependencies:
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -270,13 +270,13 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.5
-        version: 2.1.13(hono@5.0.3)
+        version: 2.2.0(hono@5.0.5)
       '@tgwrapper/core':
-        specifier: ^0.22.0
-        version: 0.22.0
+        specifier: workspace:^
+        version: link:../..
       hono:
         specifier: ^5.0.3
-        version: 5.0.3
+        version: 5.0.5
     devDependencies:
       tsx:
         specifier: ^4.20.5
@@ -286,10 +286,10 @@ importers:
     dependencies:
       '@aws-sdk/client-dynamodb':
         specifier: ^3.800.0
-        version: 3.1193.0
+        version: 3.1197.0
       '@aws-sdk/util-dynamodb':
         specifier: ^3.996.5
-        version: 3.996.11(@aws-sdk/client-dynamodb@3.1193.0)
+        version: 3.996.11(@aws-sdk/client-dynamodb@3.1197.0)
     devDependencies:
       typescript:
         specifier: 7.1.2
@@ -301,8 +301,8 @@ importers:
   packages/adapter-mongodb:
     dependencies:
       mongodb:
-        specifier: ^7.5.0
-        version: 7.10.1
+        specifier: ^8.0.0
+        version: 8.0.0
     devDependencies:
       typescript:
         specifier: 7.1.2
@@ -347,8 +347,8 @@ importers:
 
 packages:
 
-  '@aws-sdk/client-dynamodb@3.1193.0':
-    resolution: {integrity: sha512-WofcbF3oi9mJAyqsT6n+4EvT+BomuOupDYJeuZNdjYJWJPLNVDZRwJJSMxn4d32eCcA063Qv8W+DiHSJw5iBmA==}
+  '@aws-sdk/client-dynamodb@3.1197.0':
+    resolution: {integrity: sha512-IYsuA6EhVWOm2L6xPiYnsvCvHGjoORR1z/bLzw4ezdiL/Ldxg7Jcj4qoaDsJPy2hh2bsbB4BISkRlkji44/eLA==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/core@3.982.2':
@@ -407,8 +407,8 @@ packages:
     resolution: {integrity: sha512-Qsy2NibCVCoacZk3thQzWJ9OIsec64cCRhH+6vO/ugqty71Km/w+vnqX4dcJzj6ExaTmE4C1t6qei8Xg6I0W7w==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/token-providers@3.1193.0':
-    resolution: {integrity: sha512-xjuJcr0OiV1GXtFFLB595VEYqtyFGwU/oSfJVXyKYYGRZd3rpnw+yj5NOl6JdfJFq0eOvPu3TdDnzC75Qn3L8w==}
+  '@aws-sdk/token-providers@3.1197.0':
+    resolution: {integrity: sha512-EpY4tCwWVPuP5f+w25TsKDt6UvewB/1PBbhb3KJp2+euNXkbW6OvcpBvwZfO5KYJnp5nYX4yc7u6oMCg+LsoZA==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/types@3.975.2':
@@ -809,9 +809,9 @@ packages:
   '@gerrit0/mini-shiki@3.23.0':
     resolution: {integrity: sha512-bEMORlG0cqdjVyCEuU0cDQbORWX+kYCeo0kV1lbxF5bt4r7SID2l9bqsxJEM0zndaxpOUT7riCyIVEuqq/Ynxg==}
 
-  '@hono/node-server@2.1.13':
-    resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
-    engines: {node: '>=20'}
+  '@hono/node-server@2.2.0':
+    resolution: {integrity: sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
@@ -1008,8 +1008,8 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
-  '@mongodb-js/saslprep@1.6.6':
-    resolution: {integrity: sha512-8YBBSPM/akRk9Rw8UKWfI4v9vLsNVWq+93+Wp6eI4VW8gORXvht99dVQtAk7O5pX0YIxEMfXXi4XLIrJal7h6g==}
+  '@mongodb-js/saslprep@1.6.7':
+    resolution: {integrity: sha512-yImKTTk4NWb4y8fUMg7tIQ6IZ3my4IFv3WatQzvW6wniBrMcD5kyfPzM8xo00aZsFYLFPTb3vLrTVKJEGf9B3w==}
 
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
@@ -1150,8 +1150,8 @@ packages:
     resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
     engines: {node: '>=18'}
 
-  '@smithy/core@3.43.2':
-    resolution: {integrity: sha512-8BxdzKkMzm8IoR9eraNjVh/jBM6HN+hPR/GU5vDcn9CE+FdO3AMuyH5VRcpLF1RmYfVoCe2DAX52oGJybex6yA==}
+  '@smithy/core@3.43.3':
+    resolution: {integrity: sha512-rCI4izVySauHo8TDsINIL/iaNoobsAG3jDJC+7+vDv7z1m5RCDaVR7kD5LbACVAG6f2Q62O6D5YOPYQsIUputw==}
     engines: {node: '>=18.0.0'}
 
   '@smithy/credential-provider-imds@4.6.0':
@@ -1179,30 +1179,6 @@ packages:
 
   '@telegraf/types@7.1.0':
     resolution: {integrity: sha512-kGevOIbpMcIlCDeorKGpwZmdH7kHbqlk/Yj6dEpJMKEQw5lk0KVQY0OLXaCswy8GqlIVLd5625OB+rAntP9xVw==}
-
-  '@tgwrapper/adapter-redis@0.9.1':
-    resolution: {integrity: sha512-1HwkjVZytwrb5nRTXUL/D5hE2+ICUcVmd5UekJRGAMzg1YkQWbcj5Iog7jlgQMk8lbBPI5EXVI2OYscx9r/b3Q==}
-    engines: {node: '>=24.0'}
-
-  '@tgwrapper/core@0.22.0':
-    resolution: {integrity: sha512-D4R3wyc+io4fZ8zjx9MTH1dx4PK5o0jf54NRJqao2nmZYWD/lMHa+NmAn6vxVggRBYMLczxIN5VwJBNt5y+14w==}
-    engines: {node: '>=24.0'}
-
-  '@tgwrapper/observability@0.10.2':
-    resolution: {integrity: sha512-4FVw5ixg4Zxsy70ax6q61UUgRKSFNMmjWMH2O2UDBHMDvssWR6PCOAmKQan14pmvgNrWGy30XDmkmAyDvcLKtw==}
-    engines: {node: '>=24.0'}
-
-  '@tgwrapper/starter-migration@0.2.9':
-    resolution: {integrity: sha512-AK+VjJ5/HbmjxSHcoDINWkwwz7XQuuFehzwrEpY0InUQSb0g2lAXRcOx/zZHZCFk12xG12eONmBfL6LXi26Urg==}
-    engines: {node: '>=24.0'}
-
-  '@tgwrapper/starter-standard-bot@0.2.9':
-    resolution: {integrity: sha512-buZPLE4OX34oqw2w1eV/QAXDwi14m5VNw9Y5cW9jmGbowdnLN9jVl1MriMN+8hkPdKfxBv3brcxpzmb1L6+VLw==}
-    engines: {node: '>=24.0'}
-
-  '@tgwrapper/starter-support-bot@0.2.9':
-    resolution: {integrity: sha512-u0AwpeF1BBANAcEGg0+j3u4i3yUqfubHfooZzR5iXlkEn3bGKzPeZ3rA8x9EquXrl907Fn7toyHwaeqSj0Gakg==}
-    engines: {node: '>=24.0'}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -1432,9 +1408,9 @@ packages:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
     engines: {node: 20 || >=22}
 
-  bson@7.4.0:
-    resolution: {integrity: sha512-zFNJ0eg6BmjzPzZRrwJzh67B9BIRQglcfD9TLJen6hazs2OCBo8xzpRXhcAVhJF/L+7zUlyTgceVBszLqwiHOg==}
-    engines: {node: '>=20.19.0'}
+  bson@8.0.0:
+    resolution: {integrity: sha512-py2/nZGPClGdmb3knnAT5IS3QfEkJ0akwd4cIi+VEcihCmgG4+YMSYoGaFMBQ3Tq6rtk7hiScd3El+p+M4gtOw==}
+    engines: {node: '>=22.24.0'}
 
   buffer-alloc-unsafe@1.1.0:
     resolution: {integrity: sha512-TEM2iMIEQdJ2yjPJoSIsldnleVaAk1oW3DBVUykyOLsEsFmEc9kn+SFFPz+gl54KQNxlDnAwCXosOS9Okx2xAg==}
@@ -1607,8 +1583,8 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono@5.0.3:
-    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+  hono@5.0.5:
+    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
     engines: {node: '>=22.12.0'}
 
   human-id@4.2.2:
@@ -1765,21 +1741,21 @@ packages:
   mnemonist@0.38.3:
     resolution: {integrity: sha512-2K9QYubXx/NAjv4VLq1d1Ly8pWNC5L3BrixtdkyTegXWJIqY+zLNDhhX/A+ZwWt70tB1S8H4BE8FLYEFyNoOBw==}
 
-  mongodb-connection-string-url@7.0.3:
-    resolution: {integrity: sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==}
-    engines: {node: '>=20.19.0'}
+  mongodb-connection-string-url@8.0.0:
+    resolution: {integrity: sha512-2YzbpY67lycBnOyCu0mRXgwoHnG3Zdbcj6EhD9H7Ux+CU2lZoxPpfpO9egT5FvYcX3WKy3kVJXWBgtJ9EDPblA==}
+    engines: {node: '>=22.24.0'}
 
-  mongodb@7.10.1:
-    resolution: {integrity: sha512-U6YbQgk4cW3Rj0JfCK/aIqIYeJiQufvj4IsLPrNY4jNyBCbxkSkkiv+Jy5sEY6lx1iWSgKAbr2yS2EL1gTWOPg==}
-    engines: {node: '>=20.19.0'}
+  mongodb@8.0.0:
+    resolution: {integrity: sha512-xE/jH653Jln/7OOcZ70+P213zePeXdlcEDAje1ojLeWb6IAk9NxvSDh0ETcNFf5Gvjzv62J3lMYE6w4Cv81K7g==}
+    engines: {node: '>=22.24.0'}
     peerDependencies:
-      '@aws-sdk/credential-providers': ^3.806.0
-      '@mongodb-js/zstd': ^7.0.0
-      gcp-metadata: ^7.0.1
-      kerberos: ^7.0.0
-      mongodb-client-encryption: ^7.2.0
-      snappy: ^7.3.2
-      socks: ^2.8.6
+      '@aws-sdk/credential-providers': ^3.1105.0
+      '@mongodb-js/zstd': ^8.0.0
+      gcp-metadata: ^9.0.3
+      kerberos: ^8.0.0
+      mongodb-client-encryption: ^8.0.0
+      snappy: ^7.4.3
+      socks: ^2.8.10
     peerDependenciesMeta:
       '@aws-sdk/credential-providers':
         optional: true
@@ -2145,14 +2121,14 @@ packages:
 
 snapshots:
 
-  '@aws-sdk/client-dynamodb@3.1193.0':
+  '@aws-sdk/client-dynamodb@3.1197.0':
     dependencies:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/credential-provider-node': 3.973.2
       '@aws-sdk/dynamodb-codec': 3.973.67
       '@aws-sdk/middleware-endpoint-discovery': 3.972.43
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/node-http-handler': 4.14.2
       '@smithy/types': 4.21.0
@@ -2163,7 +2139,7 @@ snapshots:
       '@aws-sdk/types': 3.975.2
       '@aws-sdk/xml-builder': 3.972.45
       '@aws/lambda-invoke-store': 0.3.0
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/signature-v4': 5.7.6
       '@smithy/types': 4.21.0
       bowser: 2.15.1
@@ -2173,7 +2149,7 @@ snapshots:
     dependencies:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -2181,7 +2157,7 @@ snapshots:
     dependencies:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/node-http-handler': 4.14.2
       '@smithy/types': 4.21.0
@@ -2198,7 +2174,7 @@ snapshots:
       '@aws-sdk/credential-provider-web-identity': 3.973.2
       '@aws-sdk/nested-clients': 3.998.10
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/credential-provider-imds': 4.6.0
       '@smithy/types': 4.21.0
       tslib: 2.9.1
@@ -2208,7 +2184,7 @@ snapshots:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/nested-clients': 3.998.10
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -2222,7 +2198,7 @@ snapshots:
       '@aws-sdk/credential-provider-sso': 3.974.2
       '@aws-sdk/credential-provider-web-identity': 3.973.2
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/credential-provider-imds': 4.6.0
       '@smithy/types': 4.21.0
       tslib: 2.9.1
@@ -2231,7 +2207,7 @@ snapshots:
     dependencies:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -2239,9 +2215,9 @@ snapshots:
     dependencies:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/nested-clients': 3.998.10
-      '@aws-sdk/token-providers': 3.1193.0
+      '@aws-sdk/token-providers': 3.1197.0
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -2250,14 +2226,14 @@ snapshots:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/nested-clients': 3.998.10
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
   '@aws-sdk/dynamodb-codec@3.973.67':
     dependencies:
       '@aws-sdk/core': 3.982.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -2270,7 +2246,7 @@ snapshots:
     dependencies:
       '@aws-sdk/endpoint-cache': 3.972.11
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -2279,7 +2255,7 @@ snapshots:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/signature-v4-multi-region': 3.996.53
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/node-http-handler': 4.14.2
       '@smithy/types': 4.21.0
@@ -2292,12 +2268,12 @@ snapshots:
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
-  '@aws-sdk/token-providers@3.1193.0':
+  '@aws-sdk/token-providers@3.1197.0':
     dependencies:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/nested-clients': 3.998.10
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -2306,9 +2282,9 @@ snapshots:
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
-  '@aws-sdk/util-dynamodb@3.996.11(@aws-sdk/client-dynamodb@3.1193.0)':
+  '@aws-sdk/util-dynamodb@3.996.11(@aws-sdk/client-dynamodb@3.1197.0)':
     dependencies:
-      '@aws-sdk/client-dynamodb': 3.1193.0
+      '@aws-sdk/client-dynamodb': 3.1197.0
       tslib: 2.9.1
 
   '@aws-sdk/xml-builder@3.972.45':
@@ -2623,9 +2599,9 @@ snapshots:
       '@shikijs/types': 3.23.0
       '@shikijs/vscode-textmate': 10.0.2
 
-  '@hono/node-server@2.1.13(hono@5.0.3)':
+  '@hono/node-server@2.2.0(hono@5.0.5)':
     dependencies:
-      hono: 5.0.3
+      hono: 5.0.5
 
   '@img/colour@1.1.0': {}
 
@@ -2766,7 +2742,7 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
-  '@mongodb-js/saslprep@1.6.6':
+  '@mongodb-js/saslprep@1.6.7':
     dependencies:
       sparse-bitfield: 3.0.3
 
@@ -2860,32 +2836,32 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@smithy/core@3.43.2':
+  '@smithy/core@3.43.3':
     dependencies:
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
   '@smithy/credential-provider-imds@4.6.0':
     dependencies:
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
   '@smithy/fetch-http-handler@5.8.1':
     dependencies:
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
   '@smithy/node-http-handler@4.14.2':
     dependencies:
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
   '@smithy/signature-v4@5.7.6':
     dependencies:
-      '@smithy/core': 3.43.2
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -2896,45 +2872,6 @@ snapshots:
   '@speed-highlight/core@1.2.24': {}
 
   '@telegraf/types@7.1.0': {}
-
-  '@tgwrapper/adapter-redis@0.9.1':
-    dependencies:
-      ioredis: 6.2.0
-    transitivePeerDependencies:
-      - supports-color
-
-  '@tgwrapper/core@0.22.0': {}
-
-  '@tgwrapper/observability@0.10.2': {}
-
-  '@tgwrapper/starter-migration@0.2.9':
-    dependencies:
-      '@tgwrapper/adapter-redis': 0.9.1
-      '@tgwrapper/core': 0.22.0
-      '@tgwrapper/observability': 0.10.2
-      ioredis: 6.2.0
-      telegraf: 4.16.3
-    transitivePeerDependencies:
-      - encoding
-      - supports-color
-
-  '@tgwrapper/starter-standard-bot@0.2.9':
-    dependencies:
-      '@tgwrapper/adapter-redis': 0.9.1
-      '@tgwrapper/core': 0.22.0
-      '@tgwrapper/observability': 0.10.2
-      ioredis: 6.2.0
-    transitivePeerDependencies:
-      - supports-color
-
-  '@tgwrapper/starter-support-bot@0.2.9':
-    dependencies:
-      '@tgwrapper/adapter-redis': 0.9.1
-      '@tgwrapper/core': 0.22.0
-      '@tgwrapper/observability': 0.10.2
-      ioredis: 6.2.0
-    transitivePeerDependencies:
-      - supports-color
 
   '@types/chai@5.2.3':
     dependencies:
@@ -3100,7 +3037,7 @@ snapshots:
     dependencies:
       balanced-match: 4.0.4
 
-  bson@7.4.0: {}
+  bson@8.0.0: {}
 
   buffer-alloc-unsafe@1.1.0: {}
 
@@ -3282,7 +3219,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@5.0.3: {}
+  hono@5.0.5: {}
 
   human-id@4.2.2: {}
 
@@ -3426,16 +3363,16 @@ snapshots:
     dependencies:
       obliterator: 1.6.1
 
-  mongodb-connection-string-url@7.0.3:
+  mongodb-connection-string-url@8.0.0:
     dependencies:
       '@types/whatwg-url': 13.0.0
       whatwg-url: 15.1.0
 
-  mongodb@7.10.1:
+  mongodb@8.0.0:
     dependencies:
-      '@mongodb-js/saslprep': 1.6.6
-      bson: 7.4.0
-      mongodb-connection-string-url: 7.0.3
+      '@mongodb-js/saslprep': 1.6.7
+      bson: 8.0.0
+      mongodb-connection-string-url: 8.0.0
 
   mri@1.2.0: {}
 

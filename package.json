@@ -100,7 +100,9 @@
     "release:versions:check": "node scripts/check-release-versions-latest.mjs",
     "release:versions:sync": "node scripts/sync-release-versions.mjs",
     "sync:examples:published": "node scripts/sync-examples.mjs",
-    "sync:examples:npm": "node scripts/sync-examples.mjs --from-npm"
+    "sync:examples:npm": "node scripts/sync-examples.mjs --from-npm",
+    "site:build": "node site/build.mjs",
+    "site:check": "node site/verify.mjs"
   },
   "keywords": [
     "telegram",

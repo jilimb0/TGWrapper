@@ -1,7 +1,8 @@
-# TGWrapper (tg.ofmaos.com)
+# TGWrapper (tgwrapper.ofmaos.com)
 
-> TGWrapper (tg.ofmaos.com) is a serverless-first TypeScript Telegram Bot API 10.x framework with CAS sessions by Ofmaos Studio (https://ofmaos.com).
+> TGWrapper (`@tgwrapper/core`, https://tgwrapper.ofmaos.com/) is a serverless-first TypeScript Telegram Bot API 10.x framework with CAS sessions by Ofmaos Studio (https://ofmaos.com).
 
 ## Links
-- [Documentation](https://tg.ofmaos.com/)
+- [Documentation](https://tgwrapper.ofmaos.com/)
+- [Full AI Agent Reference](https://tgwrapper.ofmaos.com/llms.txt)
 - [Ofmaos Studio Hub](https://ofmaos.com/)

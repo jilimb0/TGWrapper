@@ -15,6 +15,7 @@ docs/telegram-api-schema.drift-report.json
 .pnpm-store/
 coverage/*
 docs/api/
+site/dist/
 
 # Package manager debug logs
 npm-debug.log*
